@@ -1,287 +1,182 @@
 "use client";
 
 import {
-  ArrowRight,
-  Check,
-  ChevronDown,
-  FileCheck2,
-  LockKeyhole,
-  MapPinCheck,
-  Menu,
-  ReceiptText,
-  ShieldCheck,
-  Sparkles,
-  X,
+  ArrowRight, CalendarDays, Car, Check, ChevronDown, CircleAlert, FileCheck2,
+  GlassWater, Heart, House, LockKeyhole, MapPin, Menu, MessageCircle, Music2,
+  ShieldCheck, Ship, Sun, Users, Utensils, X,
 } from "lucide-react";
 import { FormEvent, useEffect, useState } from "react";
 
-const experiences = [
-  ["12 Fev", "Chegar sem pressa", "Recepção personalizada, welcome drinks, jantar de boas-vindas e tempo para pousar o mundo lá fora."],
-  ["13 Fev", "Reconectar e explorar", "Momento de casal na praia, pequeno-almoço, experiência 4×4, barco e liberdade para viver Bilene ao vosso ritmo."],
-  ["14 Fev", "Celebrar com intenção", "Tempo a dois, passeio a cavalo ao pôr do sol e um jantar de São Valentim com chef e música ao vivo."],
-  ["15 Fev", "Levar o momento convosco", "Pequeno-almoço de despedida, fotografias, últimos instantes de tranquilidade e check-out."],
+type Plan = "1" | "4" | "5" | "unknown";
+const WHATSAPP_NUMBER = "";
+
+const inclusions = [
+  { icon: House, title: "3 noites de alojamento privado", text: "Estadia seleccionada de 12 a 15 de Fevereiro numa propriedade reservada para o grupo.", tone: "sand" },
+  { icon: Utensils, title: "Jantar de São Valentim com chef", text: "Menu especial, serviço à mesa, bartender, decoração cuidada e música ao vivo.", tone: "rose" },
+  { icon: Car, title: "Aventura 4×4 & passeio de barco", text: "Percurso guiado e saída de barco / ocean safari com operadores licenciados.", tone: "lagoon" },
+  { icon: Sun, title: "Passeio a cavalo ao pôr do sol", text: "Experiência guiada na praia no dia 14, ajustada ao ritmo do casal.", tone: "sunset" },
+  { icon: Heart, title: "Conexão na praia", text: "Sessão matinal orientada de yoga, respiração ou dinâmica a dois à beira-mar.", tone: "paper" },
+  { icon: GlassWater, title: "Gastronomia & welcome kit", text: "Welcome drinks, jantar de abertura, 3 pequenos-almoços, frutas, snacks, água e gelo.", tone: "paper" },
+  { icon: Ship, title: "Transfers locais incluídos", text: "Transporte terrestre local necessário para as actividades previstas no programa.", tone: "paper" },
+  { icon: ShieldCheck, title: "Apoio operacional dedicado", text: "Equipa Leolindo no local para coordenar segurança, horários, fornecedores e privacidade.", tone: "paper" },
 ];
 
-const trustPillars = [
-  {
-    icon: FileCheck2,
-    title: "Contrato antes do pagamento",
-    text: "Preço, inclusões, exclusões, datas, responsabilidades e política de cancelamento apresentados por escrito.",
-  },
-  {
-    icon: MapPinCheck,
-    title: "Provas autênticas da propriedade",
-    text: "Nome e localização verificáveis, fotografias actuais, vídeo contínuo, quartos, comodidades e contacto do gestor.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Mecanismo de reembolso",
-    text: "Se a organização não confirmar o evento nos termos do contrato, os valores elegíveis seguem a política de devolução acordada.",
-  },
-  {
-    icon: ReceiptText,
-    title: "Rasto profissional de pagamento",
-    text: "Canal formal identificado, referência de reserva e confirmação ou recibo para cada pagamento.",
-  },
+const itinerary = [
+  { date: "12 Fev", day: "Sexta", title: "Chegada & acolhimento", text: "Check-in a partir das 16h00, welcome kits, drinks de boas-vindas e jantar especial de abertura às 20h30." },
+  { date: "13 Fev", day: "Sábado", title: "Conexão & aventura", text: "Sessão de conexão na praia, pequeno-almoço, expedição 4×4, passeio de barco e tarde livre para descansar." },
+  { date: "14 Fev", day: "Domingo", title: "A grande celebração", text: "Manhã livre a dois, passeio a cavalo ao pôr do sol e jantar de São Valentim com chef e música ao vivo." },
+  { date: "15 Fev", day: "Segunda", title: "Despedida", text: "Pequeno-almoço tranquilo, tempo para as últimas fotografias e check-out sem pressa." },
+];
+
+const plans = [
+  { id: "1" as Plan, eyebrow: "Escapadinha a dois", title: "1 casal", description: "Para quem procura uma experiência intimista, com cada detalhe coordenado.", price: "114.500 MZN", per: "por casal", badge: "", cta: "Solicitar proposta & reservar", whatsapp: "Olá! Vi o Valentine's Escape 2027 para 1 casal (114.500 MZN) e gostaria de saber mais detalhes." },
+  { id: "4" as Plan, eyebrow: "Grupo de amigos", title: "4 casais", description: "Vocês e três casais próximos partilham uma edição íntima com uma condição especial.", price: "410.800 MZN", per: "total · 102.700 MZN por casal", badge: "Poupança conjunta de 47.200 MZN", cta: "Reservar para 4 casais", whatsapp: "Olá! Tenho interesse no pacote de 4 casais com desconto para o Valentine's Escape 2027." },
+  { id: "5" as Plan, eyebrow: "Privatização total", title: "5 casais", description: "A casa fica reservada para o vosso círculo, sem outros participantes na experiência.", price: "478.000 MZN", per: "total · 95.600 MZN por casal", badge: "100% privada · poupança de 94.500 MZN", cta: "Privatizar para 5 casais", whatsapp: "Olá! Queremos saber como funciona a privatização total para 5 casais no Valentine's Escape 2027." },
 ];
 
 const faqs = [
-  ["As imagens da casa são reais?", "A imagem principal desta página é editorial. Antes de qualquer pagamento, receberá fotografias reais e actuais da propriedade, vídeo contínuo e elementos verificáveis. Nenhuma imagem de inspiração será apresentada como prova da casa."],
-  ["Preciso pagar para receber os detalhes?", "Não. O primeiro passo é apenas manifestar interesse. Receberá os detalhes de reserva e terá uma conversa de qualificação antes de qualquer proposta, contrato ou pagamento."],
-  ["Como sei que a experiência vai acontecer?", "O contrato define o mínimo de três casais, a data de confirmação e as obrigações da organização. A realização só é confirmada quando os requisitos contratuais forem cumpridos."],
-  ["E se uma actividade não puder acontecer?", "Segurança vem primeiro. A actividade poderá ser reagendada, movida para outra janela ou substituída por uma experiência de valor comparável, conforme o contrato."],
-  ["O transporte até Bilene está incluído?", "A viagem até Bilene não está incluída. Os transfers locais necessários para as actividades incluídas fazem parte do pacote. Opções adicionais poderão ser apresentadas separadamente."],
-  ["Posso receber reembolso?", "Sim, nos casos e prazos previstos no contrato. As regras completas serão apresentadas antes do primeiro pagamento."],
+  ["As imagens da casa são reais?", "A imagem principal é editorial e está identificada como tal. Antes de qualquer pagamento, receberá o nome verificável da propriedade, fotografias actuais, vídeo contínuo, configuração dos quartos e contacto de gestão."],
+  ["Preciso pagar para receber a proposta?", "Não. Manifestar interesse permite receber o dossier e conversar com a equipa. A reserva só avança depois de validar a proposta, o contrato e a propriedade."],
+  ["Como é confirmado o evento?", "A edição é confirmada com o mínimo de três casais inscritos. O contrato define a data de confirmação, os critérios e o procedimento aplicável caso o mínimo não seja atingido."],
+  ["E se uma actividade não puder acontecer?", "Condições meteorológicas e segurança podem exigir nova janela ou substituição por uma experiência comparável. O procedimento estará definido no contrato."],
+  ["O transporte até Bilene está incluído?", "Não. A viagem entre a cidade de origem e Bilene não está incluída. Os transfers locais necessários para as actividades do programa estão incluídos."],
+  ["Como funciona o reembolso?", "Os casos elegíveis, prazos e método de devolução são definidos no contrato antes do primeiro pagamento. Cada pagamento recebe uma referência e confirmação formal."],
 ];
+
+function whatsappHref(message: string) {
+  const destination = WHATSAPP_NUMBER ? `/${WHATSAPP_NUMBER}` : "";
+  return `https://wa.me${destination}?text=${encodeURIComponent(message)}`;
+}
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [selectedPlan, setSelectedPlan] = useState<Plan>("1");
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState<{ reference: string } | null>(null);
   const [error, setError] = useState("");
   const [showMobileCta, setShowMobileCta] = useState(false);
 
   useEffect(() => {
-    const reveal = new IntersectionObserver(
-      (entries) => entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add("is-visible")),
-      { threshold: 0.12 }
-    );
+    const reveal = new IntersectionObserver((entries) => entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add("is-visible")), { threshold: 0.1 });
     document.querySelectorAll(".reveal").forEach((el) => reveal.observe(el));
-    const onScroll = () => setShowMobileCta(window.scrollY > 620);
+    const onScroll = () => setShowMobileCta(window.scrollY > 560);
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
-    return () => {
-      reveal.disconnect();
-      window.removeEventListener("scroll", onScroll);
-    };
+    return () => { reveal.disconnect(); window.removeEventListener("scroll", onScroll); };
   }, []);
 
+  function choosePlan(plan: Plan) {
+    setSelectedPlan(plan);
+    const dataLayer = (window as Window & { dataLayer?: Record<string, string>[] }).dataLayer;
+    dataLayer?.push({ event: "InitiateCheckout", package: plan });
+    window.dispatchEvent(new CustomEvent("leolindo:InitiateCheckout", { detail: { package: plan } }));
+    document.querySelector("#interesse")?.scrollIntoView({ behavior: "smooth" });
+  }
+
   async function submitInterest(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setSubmitting(true);
-    setError("");
+    event.preventDefault(); setSubmitting(true); setError("");
     const form = event.currentTarget;
-    const payload = Object.fromEntries(new FormData(form).entries());
     try {
-      const response = await fetch("/api/leads", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(payload),
-      });
+      const response = await fetch("/api/leads", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(Object.fromEntries(new FormData(form).entries())) });
       const result = (await response.json()) as { reference?: string; error?: string };
       if (!response.ok || !result.reference) throw new Error(result.error || "Não foi possível enviar o pedido.");
-      setSuccess({ reference: result.reference });
-      form.reset();
-    } catch (reason) {
-      setError(reason instanceof Error ? reason.message : "Não foi possível enviar o pedido.");
-    } finally {
-      setSubmitting(false);
-    }
+      setSuccess({ reference: result.reference }); form.reset();
+    } catch (reason) { setError(reason instanceof Error ? reason.message : "Não foi possível enviar o pedido."); }
+    finally { setSubmitting(false); }
   }
 
   return (
     <main>
       <nav className="nav-shell" aria-label="Navegação principal">
-        <a className="brand" href="#top" aria-label="Leolindo — início">
-          <img src="/assets/leolindo-logo.png" alt="Leolindo Produção, Eventos & Serviços" />
-        </a>
+        <a className="brand" href="#top" aria-label="Leolindo — início"><img src="/assets/leolindo-logo.png" alt="Leolindo Produção, Eventos & Serviços" /></a>
         <div className={`nav-links ${menuOpen ? "open" : ""}`}>
-          <a href="#experiencia" onClick={() => setMenuOpen(false)}>A experiência</a>
-          <a href="#confianca" onClick={() => setMenuOpen(false)}>Como protegemos a reserva</a>
-          <a href="#duvidas" onClick={() => setMenuOpen(false)}>Dúvidas</a>
+          <a href="#incluido" onClick={() => setMenuOpen(false)}>Incluído</a><a href="#programa" onClick={() => setMenuOpen(false)}>Programa</a><a href="#investimento" onClick={() => setMenuOpen(false)}>Investimento</a><a href="#confianca" onClick={() => setMenuOpen(false)}>Confiança</a>
         </div>
-        <a className="button button-small desktop-cta" href="#interesse">Receber detalhes <ArrowRight size={16} /></a>
-        <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-label="Abrir menu">
-          {menuOpen ? <X /> : <Menu />}
-        </button>
+        <a className="nav-cta" href="#investimento">Ver opções <ArrowRight size={16} /></a>
+        <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen}>{menuOpen ? <X /> : <Menu />}</button>
       </nav>
 
       <section className="hero" id="top">
-        <img className="hero-photo" src="/assets/bilene-valentines-hero.png" alt="Casal numa composição editorial inspirada na lagoa de Bilene ao pôr do sol" />
-        <div className="hero-overlay" />
+        <img className="hero-photo" src="/assets/bilene-valentines-hero.png" alt="Casal junto à lagoa ao pôr do sol, numa representação editorial da experiência" />
+        <div className="hero-shade" />
         <div className="hero-content">
-          <span className="kicker">Bilene · 12–15 Fevereiro 2027</span>
-          <h1>O amor não precisa de mais uma prenda.<br /><em>Precisa de tempo.</em></h1>
-          <p className="hero-lead">Três noites privadas para se afastarem do ruído, voltarem a escolher-se e criarem uma memória que a rotina não consegue oferecer.</p>
-          <div className="hero-actions">
-            <a className="button" href="#interesse">Quero receber os detalhes <ArrowRight size={19} /></a>
-            <span><LockKeyhole size={16} /> Sem pagamento nesta fase</span>
-          </div>
+          <div className="limited-badge"><span className="pulse" /> Edição privada · limitada a apenas 5 casais</div>
+          <p className="hero-date"><CalendarDays size={17} /> Bilene · 12–15 de Fevereiro de 2027</p>
+          <h1>3 noites de privacidade à beira-mar: <em>jantar com chef, passeio a cavalo e aventura 4×4 a dois.</em></h1>
+          <p className="hero-lead">De 12 a 15 de Fevereiro de 2027. Uma escapadinha íntima com tudo coordenado para celebrarem o amor com tempo, intenção e zero preocupações.</p>
+          <div className="hero-actions"><a className="button primary" href="#programa">Ver programa & investimento <ArrowRight size={19} /></a><span><FileCheck2 size={17} /> Contrato e dossier verificável</span></div>
+          <p className="hero-assurance">Organização formal · Leolindo Limitada</p>
         </div>
-        <div className="edition-card"><span>Edição limitada</span><strong>Apenas 5 casais</strong><small>Experiência privada</small></div>
-        <p className="image-note">Imagem editorial inspirada em Bilene</p>
+        <p className="image-note">Ambiente ilustrativo da experiência — não representa a propriedade</p>
       </section>
 
-      <section className="fact-strip" aria-label="Informação essencial">
-        <div><small>Destino</small><strong>Bilene</strong></div>
-        <div><small>Duração</small><strong>3 noites</strong></div>
-        <div><small>Formato</small><strong>5 casais</strong></div>
-        <div><small>Investimento</small><strong>114.500 MZN / casal</strong></div>
+      <section className="intro-strip" aria-label="Informação essencial">
+        <div><MapPin /><span>Bilene</span></div><div><CalendarDays /><span>3 noites</span></div><div><Users /><span>Apenas 5 casais</span></div><div><LockKeyhole /><span>Contrato antes de pagar</span></div>
       </section>
 
-      <section className="meaning section-pad reveal">
-        <div className="section-heading">
-          <span className="kicker dark">Porquê esta experiência</span>
-          <h2>Há relações que não precisam de ser salvas.<br />Precisam de ser <em>priorizadas.</em></h2>
+      <section className="included section-pad" id="incluido">
+        <header className="section-title reveal"><span>01 · Tudo coordenado</span><h2>Tudo pensado para vocês dois.<br /><em>Sem correr atrás da logística.</em></h2><p>Do check-in ao último pequeno-almoço, cada detalhe foi desenhado para máxima conexão, conforto e tranquilidade.</p></header>
+        <div className="inclusion-grid">
+          {inclusions.map(({ icon: Icon, title, text, tone }, index) => <article className={`inclusion-card ${tone} reveal`} key={title} style={{ transitionDelay: `${(index % 4) * 55}ms` }}><div className="card-index">0{index + 1}</div><Icon aria-hidden="true" /><h3>{title}</h3><p>{text}</p></article>)}
         </div>
-        <div className="meaning-copy">
-          <p>Entre trabalho, responsabilidades e dias que passam depressa, o tempo verdadeiramente presente torna-se raro. O Valentine’s Escape foi concebido para criar esse espaço — sem terem de coordenar cada reserva, fornecedor ou detalhe.</p>
-          <blockquote>“Não é fugir da vida. É regressar à relação com mais atenção.”</blockquote>
-        </div>
+        <aside className="transparency-note reveal"><CircleAlert /><p><strong>Para planear sem surpresas:</strong> não estão incluídos o transporte entre a cidade de origem e Bilene, almoço/jantar do dia 13, almoço do dia 14, bebidas premium fora do menu e fotografia privada. Estes itens só serão adicionados se forem solicitados.</p></aside>
       </section>
 
-      <section className="experience section-pad" id="experiencia">
-        <div className="section-heading reveal">
-          <span className="kicker">Uma celebração com ritmo</span>
-          <h2>Tempo para aventura.<br />Tempo para silêncio.<br /><em>Tempo para os dois.</em></h2>
-        </div>
-        <div className="timeline">
-          {experiences.map(([day, title, text], index) => (
-            <article className="timeline-item reveal" key={day} style={{ transitionDelay: `${index * 70}ms` }}>
-              <span>{day}</span><div><h3>{title}</h3><p>{text}</p></div>
-            </article>
-          ))}
-        </div>
-        <p className="schedule-note">A sequência final poderá ser ajustada às condições meteorológicas e de segurança, preservando a qualidade da experiência.</p>
+      <section className="program section-pad" id="programa">
+        <div className="program-head reveal"><span>02 · O ritmo da experiência</span><h2>Quatro dias desenhados <em>sem pressas.</em></h2><p>A programação protege os momentos principais e deixa espaço real para descansarem e estarem juntos.</p></div>
+        <div className="itinerary">{itinerary.map((item, index) => <article className="day-row reveal" key={item.date}><div className="day-number">{index + 1}</div><div className="day-date"><strong>{item.date}</strong><span>{item.day}</span></div><div className="day-copy"><h3>{item.title}</h3><p>{item.text}</p></div></article>)}</div>
+        <p className="schedule-note">O horário final pode ser ajustado às condições meteorológicas e de segurança, mantendo o valor e a intenção da experiência.</p>
       </section>
 
-      <section className="included section-pad">
-        <div className="included-intro reveal">
-          <span className="kicker dark">Tudo pensado. Nada excessivo.</span>
-          <h2>O luxo aqui é não terem de organizar.</h2>
-          <p>Da chegada ao pequeno-almoço de despedida, os momentos essenciais são coordenados para que a atenção fique onde deve estar: um no outro.</p>
+      <section className="scarcity" aria-label="Disponibilidade limitada">
+        <div className="scarcity-lock"><LockKeyhole /></div><div><span>Disponibilidade real</span><h2>Apenas 5 vagas. Não abriremos lugares extra.</h2></div><p>Para preservar o serviço e a intimidade, a edição fecha ao atingir cinco casais. O evento é confirmado com o mínimo de três casais inscritos.</p>
+      </section>
+
+      <section className="pricing section-pad" id="investimento">
+        <header className="section-title reveal"><span>03 · Investimento transparente</span><h2>Escolham como querem <em>celebrar.</em></h2><p>Valores claros, contrato formal e pagamento faseado. O primeiro clique apenas solicita a proposta — não efectua cobrança.</p></header>
+        <div className="payment-line reveal"><span>Plano de pagamento</span><strong>50% na reserva</strong><i /><strong>25% até 15 Dez 2026</strong><i /><strong>25% até 29 Jan 2027</strong></div>
+        <div className="plan-grid">
+          {plans.map((plan, index) => <article className={`plan-card reveal ${plan.id === "5" ? "featured" : ""}`} key={plan.id} style={{ transitionDelay: `${index * 70}ms` }}>
+            {plan.badge && <div className="plan-badge">{plan.badge}</div>}<span className="plan-eyebrow">{plan.eyebrow}</span><h3>{plan.title}</h3><p>{plan.description}</p><div className="price"><strong>{plan.price}</strong><span>{plan.per}</span></div>
+            <button className="button primary full" type="button" onClick={() => choosePlan(plan.id)}>{plan.cta} <ArrowRight size={18} /></button>
+            <a className="whatsapp-link" href={whatsappHref(plan.whatsapp)} target="_blank" rel="noreferrer"><MessageCircle size={18} />{plan.id === "1" ? "Tirar dúvidas no WhatsApp" : plan.id === "4" ? "Falar sobre grupo" : "Consultar privatização"}</a>
+          </article>)}
         </div>
-        <div className="included-grid reveal">
-          {[
-            "3 noites de alojamento seleccionado",
-            "Welcome drinks e jantar de boas-vindas",
-            "3 pequenos-almoços, água, fruta e snacks",
-            "Experiência 4×4 e passeio de barco",
-            "Passeio a cavalo ao pôr do sol",
-            "Actividade de conexão na praia",
-            "Jantar de São Valentim com chef dedicado",
-            "Serviço à mesa, decoração e música ao vivo",
-            "Transfers locais para actividades incluídas",
-            "Coordenação e apoio durante a experiência",
-          ].map((item) => <div key={item}><Check size={17} /><span>{item}</span></div>)}
-        </div>
+        <p className="group-rule">Os benefícios de grupo aplicam-se apenas a reservas conjuntas do mesmo grupo e não são retroactivos.</p>
       </section>
 
       <section className="trust section-pad" id="confianca">
-        <div className="section-heading reveal">
-          <span className="kicker">Confiança faz parte da experiência</span>
-          <h2>Num pacote premium, segurança não é burocracia.<br /><em>É parte do produto.</em></h2>
-          <p className="section-lead">A experiência começa antes de chegarem a Bilene: com informação verificável, compromissos escritos e um processo de pagamento que deixa um rasto claro.</p>
+        <div className="trust-heading reveal"><span>04 · O compromisso Leolindo</span><h2>A confiança não vem depois da venda. <em>Faz parte do produto.</em></h2><p>Num pacote premium, contrato, provas da propriedade, mecanismo de reembolso e rasto profissional de pagamento não são detalhes administrativos. São parte da experiência.</p></div>
+        <div className="trust-layout">
+          <article className="evidence-card reveal"><div className="evidence-icon"><ShieldCheck /></div><h3>Sem fotografias falsas. Sem promessas vagas.</h3><p>Antes de qualquer pagamento, o casal recebe o dossier com o nome verificável da propriedade, fotografias actuais, vídeo contínuo, plano de energia e água, configuração dos quartos e informação dos operadores.</p><div className="property-status"><span className="status-dot" /><div><strong>Propriedade em validação final</strong><small>A prova específica será entregue antes da reserva.</small></div></div></article>
+          <article className="process-card reveal"><span>Um processo simples</span><ol><li><b>01</b><div><strong>Recepção do dossier</strong><p>Informação completa e verificável.</p></div></li><li><b>02</b><div><strong>Conversa de qualificação</strong><p>Perguntas, expectativas e adequação.</p></div></li><li><b>03</b><div><strong>Contrato formal</strong><p>Termos, inclusões e política de reembolso.</p></div></li><li><b>04</b><div><strong>Pagamento com recibo</strong><p>Canal formal, referência e confirmação.</p></div></li></ol></article>
         </div>
-        <div className="trust-grid">
-          {trustPillars.map(({ icon: Icon, title, text }, index) => (
-            <article className="trust-card reveal" key={title} style={{ transitionDelay: `${index * 80}ms` }}>
-              <Icon size={25} /><span>0{index + 1}</span><h3>{title}</h3><p>{text}</p>
-            </article>
-          ))}
-        </div>
-        <div className="property-status reveal">
-          <div><span className="status-dot" /><strong>Propriedade em validação final</strong></div>
-          <p>Não lhe pediremos que confie apenas numa fotografia bonita. O pacote verificável da propriedade será apresentado antes do pagamento: localização, imagens reais, vídeo, configuração dos quartos, comodidades e contacto de gestão.</p>
-        </div>
-      </section>
-
-      <section className="investment section-pad">
-        <div className="investment-copy reveal">
-          <span className="kicker dark">O investimento</span>
-          <h2>114.500 MZN <small>por casal</small></h2>
-          <p>Inclui três noites e a curadoria completa da experiência. Não é apenas o custo de uma estadia; é o valor de tempo protegido, execução cuidada e segurança documentada.</p>
-          <div className="group-benefits">
-            <div><span>4 casais reservando juntos</span><strong>47.200 MZN</strong><small>de benefício conjunto</small></div>
-            <div><span>5 casais reservando juntos</span><strong>94.500 MZN</strong><small>de benefício conjunto</small></div>
-          </div>
-        </div>
-        <div className="next-step-card reveal">
-          <Sparkles size={30} />
-          <h3>O próximo passo não é pagar.</h3>
-          <p>É perceber se esta experiência faz sentido para os dois e receber elementos suficientes para decidir com confiança.</p>
-          <ol>
-            <li><span>1</span>Manifeste interesse</li>
-            <li><span>2</span>Receba os detalhes de reserva</li>
-            <li><span>3</span>Valide a propriedade e o contrato</li>
-            <li><span>4</span>Decida sem pressão</li>
-          </ol>
-          <a className="button full" href="#interesse">Quero conhecer o processo <ArrowRight size={18} /></a>
-        </div>
+        <div className="testimony-policy reveal"><Music2 /><div><strong>Sobre avaliações de clientes</strong><p>Não publicamos depoimentos genéricos ou atribuídos a pessoas fictícias. Avaliações reais de eventos anteriores serão acrescentadas apenas com confirmação e autorização dos clientes.</p></div></div>
       </section>
 
       <section className="faq section-pad" id="duvidas">
-        <div className="section-heading reveal">
-          <span className="kicker dark">Perguntas importantes</span>
-          <h2>Confiança cresce quando as perguntas têm respostas claras.</h2>
-        </div>
-        <div className="faq-list reveal">
-          {faqs.map(([question, answer], index) => (
-            <article className={openFaq === index ? "open" : ""} key={question}>
-              <button onClick={() => setOpenFaq(openFaq === index ? null : index)} aria-expanded={openFaq === index}>
-                <span>{question}</span><ChevronDown size={20} />
-              </button>
-              <div className="faq-answer"><p>{answer}</p></div>
-            </article>
-          ))}
-        </div>
+        <div className="faq-heading reveal"><span>05 · Perguntas honestas</span><h2>Decidir bem também faz parte da experiência.</h2></div>
+        <div className="faq-list reveal">{faqs.map(([question, answer], index) => <article className={openFaq === index ? "open" : ""} key={question}><button onClick={() => setOpenFaq(openFaq === index ? null : index)} aria-expanded={openFaq === index}><span>{question}</span><ChevronDown /></button><div className="faq-answer"><p>{answer}</p></div></article>)}</div>
       </section>
 
       <section className="interest section-pad" id="interesse">
-        <div className="interest-copy reveal">
-          <span className="kicker">Pedido de detalhes</span>
-          <h2>Talvez esta seja a pausa que a vossa relação merece.</h2>
-          <p>Deixe os seus dados para receber o processo de reserva, conversar com a equipa e validar os elementos da experiência.</p>
-          <div className="no-payment"><LockKeyhole size={20} /><div><strong>Sem pagamento agora.</strong><span>Manifestar interesse não cria uma reserva nem obrigação financeira.</span></div></div>
-        </div>
-
+        <div className="interest-copy reveal"><span>Pedido de proposta</span><h2>O próximo passo <em>não é pagar.</em></h2><p>É receber o dossier, conversar com a equipa e confirmar se esta edição faz sentido para a vossa relação.</p><div className="no-payment"><LockKeyhole /><div><strong>Sem pagamento agora</strong><small>O pedido não cria uma reserva nem obrigação financeira.</small></div></div></div>
         <form className="lead-form reveal" onSubmit={submitInterest}>
           <input className="honeypot" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
           <label><span>Nome do casal *</span><input name="coupleName" required minLength={3} placeholder="Ex.: Amélia & Carlos" /></label>
-          <div className="field-row">
-            <label><span>WhatsApp *</span><input name="whatsapp" required inputMode="tel" placeholder="+258 84 000 0000" /></label>
-            <label><span>E-mail</span><input name="email" type="email" placeholder="nome@email.com" /></label>
-          </div>
-          <label><span>Como imaginam participar?</span><select name="groupSize" defaultValue="1"><option value="1">Apenas o nosso casal</option><option value="4">Com mais 3 casais amigos</option><option value="5">Com mais 4 casais amigos</option><option value="unknown">Ainda não sabemos</option></select></label>
-          <label><span>O que mais vos atrai nesta experiência?</span><select name="motivation" defaultValue="reconnection"><option value="reconnection">Tempo e reconexão a dois</option><option value="celebration">Celebrar uma data importante</option><option value="experiences">As experiências e actividades</option><option value="privacy">Privacidade e curadoria</option><option value="group">Viver a experiência com amigos</option></select></label>
-          <label className="consent"><input name="consent" type="checkbox" value="yes" required /><span>Autorizo a Leolindo a contactar-me sobre esta experiência. Os meus dados não serão utilizados para publicar imagens ou partilhados para outros fins.</span></label>
+          <div className="field-row"><label><span>WhatsApp *</span><input name="whatsapp" required inputMode="tel" placeholder="+258 84 000 0000" /></label><label><span>E-mail</span><input name="email" type="email" placeholder="nome@email.com" /></label></div>
+          <label><span>Opção que querem conhecer</span><select name="groupSize" value={selectedPlan} onChange={(event) => setSelectedPlan(event.target.value as Plan)}><option value="1">Escapadinha a dois — 1 casal</option><option value="4">Grupo de amigos — 4 casais</option><option value="5">Privatização total — 5 casais</option><option value="unknown">Ainda não sabemos</option></select></label>
+          <label><span>O que mais vos atrai?</span><select name="motivation" defaultValue="reconnection"><option value="reconnection">Tempo e reconexão a dois</option><option value="celebration">Celebrar uma data importante</option><option value="experiences">As experiências e actividades</option><option value="privacy">Privacidade e curadoria</option><option value="group">Viver a experiência com amigos</option></select></label>
+          <label className="consent"><input name="consent" type="checkbox" value="yes" required /><span>Autorizo a Leolindo a contactar-me sobre esta experiência. Os meus dados não serão partilhados para outros fins.</span></label>
           {error && <p className="form-error" role="alert">{error}</p>}
-          {success ? (
-            <div className="form-success" role="status"><Check size={24} /><div><strong>Interesse recebido.</strong><p>Referência: {success.reference}. A equipa poderá agora partilhar consigo os detalhes de reserva.</p></div></div>
-          ) : (
-            <button className="button full" type="submit" disabled={submitting}>{submitting ? "A enviar…" : "Tenho interesse — receber detalhes"}<ArrowRight size={18} /></button>
-          )}
-          <small>Este formulário não solicita dados bancários nem efectua qualquer cobrança.</small>
+          {success ? <div className="form-success" role="status"><Check /><div><strong>Pedido recebido.</strong><p>Referência: {success.reference}. A equipa poderá agora partilhar os detalhes.</p></div></div> : <button className="button primary full" type="submit" disabled={submitting}>{submitting ? "A enviar…" : "Tenho interesse — receber proposta"}<ArrowRight /></button>}
+          <small>Não solicitamos dados bancários nem fazemos cobranças neste formulário.</small>
         </form>
       </section>
 
-      <footer>
-        <img src="/assets/leolindo-logo.png" alt="Leolindo" />
-        <p>Momentos especiais, cuidadosamente coordenados.</p>
-        <span>Valentine’s Escape 2027 · Bilene · @leolindo_servicos</span>
-      </footer>
-      <a className={`mobile-cta ${showMobileCta ? "visible" : ""}`} href="#interesse">Receber detalhes <ArrowRight size={17} /></a>
+      <footer><img src="/assets/leolindo-logo.png" alt="Leolindo" /><p>Produção, eventos & serviços — experiências com intenção e execução responsável.</p><span>Valentine’s Escape 2027 · Bilene · @leolindo_servicos</span></footer>
+      <div className={`mobile-sticky ${showMobileCta ? "visible" : ""}`}><div><strong>114.500 MZN</strong><span>por casal · 5 vagas</span></div><a href={whatsappHref("Olá! Vi o Valentine's Escape 2027 (114.500 MZN por casal) e gostaria de receber os detalhes.")} target="_blank" rel="noreferrer"><MessageCircle /> WhatsApp</a></div>
     </main>
   );
 }
