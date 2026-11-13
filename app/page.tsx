@@ -2,8 +2,8 @@
 
 import {
   ArrowRight, CalendarDays, Car, Check, ChevronDown, CircleAlert, FileCheck2,
-  GlassWater, Heart, House, LockKeyhole, MapPin, Menu, MessageCircle, Music2,
-  ShieldCheck, Ship, Sun, Users, Utensils, X,
+  GlassWater, Heart, House, LockKeyhole, Menu, MessageCircle,
+  ShieldCheck, Ship, Sun, Utensils, X,
 } from "lucide-react";
 import { FormEvent, useEffect, useState } from "react";
 
@@ -101,18 +101,12 @@ export default function Home() {
         <img className="hero-photo" src="/assets/bilene-valentines-hero.png" alt="Casal junto à lagoa ao pôr do sol, numa representação editorial da experiência" />
         <div className="hero-shade" />
         <div className="hero-content">
-          <div className="limited-badge"><span className="pulse" /> Edição privada · limitada a apenas 5 casais</div>
           <p className="hero-date"><CalendarDays size={17} /> Bilene · 12–15 de Fevereiro de 2027</p>
           <h1>3 noites de privacidade à beira-mar: <em>jantar com chef, passeio a cavalo e aventura 4×4 a dois.</em></h1>
-          <p className="hero-lead">De 12 a 15 de Fevereiro de 2027. Uma escapadinha íntima com tudo coordenado para celebrarem o amor com tempo, intenção e zero preocupações.</p>
           <div className="hero-actions"><a className="button primary" href="#programa">Ver programa & investimento <ArrowRight size={19} /></a><span><FileCheck2 size={17} /> Contrato e dossier verificável</span></div>
           <p className="hero-assurance">Organização formal · Leolindo Limitada</p>
         </div>
         <p className="image-note">Ambiente ilustrativo da experiência — não representa a propriedade</p>
-      </section>
-
-      <section className="intro-strip" aria-label="Informação essencial">
-        <div><MapPin /><span>Bilene</span></div><div><CalendarDays /><span>3 noites</span></div><div><Users /><span>Apenas 5 casais</span></div><div><LockKeyhole /><span>Contrato antes de pagar</span></div>
       </section>
 
       <section className="included section-pad" id="incluido">
@@ -148,11 +142,6 @@ export default function Home() {
 
       <section className="trust section-pad" id="confianca">
         <div className="trust-heading reveal"><span>04 · O compromisso Leolindo</span><h2>A confiança não vem depois da venda. <em>Faz parte do produto.</em></h2><p>Num pacote premium, contrato, provas da propriedade, mecanismo de reembolso e rasto profissional de pagamento não são detalhes administrativos. São parte da experiência.</p></div>
-        <div className="trust-layout">
-          <article className="evidence-card reveal"><div className="evidence-icon"><ShieldCheck /></div><h3>Sem fotografias falsas. Sem promessas vagas.</h3><p>Antes de qualquer pagamento, o casal recebe o dossier com o nome verificável da propriedade, fotografias actuais, vídeo contínuo, plano de energia e água, configuração dos quartos e informação dos operadores.</p><div className="property-status"><span className="status-dot" /><div><strong>Propriedade em validação final</strong><small>A prova específica será entregue antes da reserva.</small></div></div></article>
-          <article className="process-card reveal"><span>Um processo simples</span><ol><li><b>01</b><div><strong>Recepção do dossier</strong><p>Informação completa e verificável.</p></div></li><li><b>02</b><div><strong>Conversa de qualificação</strong><p>Perguntas, expectativas e adequação.</p></div></li><li><b>03</b><div><strong>Contrato formal</strong><p>Termos, inclusões e política de reembolso.</p></div></li><li><b>04</b><div><strong>Pagamento com recibo</strong><p>Canal formal, referência e confirmação.</p></div></li></ol></article>
-        </div>
-        <div className="testimony-policy reveal"><Music2 /><div><strong>Sobre avaliações de clientes</strong><p>Não publicamos depoimentos genéricos ou atribuídos a pessoas fictícias. Avaliações reais de eventos anteriores serão acrescentadas apenas com confirmação e autorização dos clientes.</p></div></div>
       </section>
 
       <section className="faq section-pad" id="duvidas">
