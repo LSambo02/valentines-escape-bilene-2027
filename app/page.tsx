@@ -91,7 +91,7 @@ export default function Home() {
       <nav className="nav-shell" aria-label="Navegação principal">
         <a className="brand" href="#top" aria-label="Leolindo — início"><img src="/assets/leolindo-logo.png" alt="Leolindo Produção, Eventos & Serviços" /></a>
         <div className={`nav-links ${menuOpen ? "open" : ""}`}>
-          <a href="#incluido" onClick={() => setMenuOpen(false)}>Incluído</a><a href="#programa" onClick={() => setMenuOpen(false)}>Programa</a><a href="#investimento" onClick={() => setMenuOpen(false)}>Investimento</a><a href="#confianca" onClick={() => setMenuOpen(false)}>Confiança</a>
+          <a href="#incluido" onClick={() => setMenuOpen(false)}>Incluído</a><a href="#programa" onClick={() => setMenuOpen(false)}>Programa</a><a href="#investimento" onClick={() => setMenuOpen(false)}>Investimento</a>
         </div>
         <a className="nav-cta" href="#investimento">Ver opções <ArrowRight size={16} /></a>
         <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen}>{menuOpen ? <X /> : <Menu />}</button>
@@ -140,12 +140,8 @@ export default function Home() {
         <p className="group-rule">Os benefícios de grupo aplicam-se apenas a reservas conjuntas do mesmo grupo e não são retroactivos.</p>
       </section>
 
-      <section className="trust section-pad" id="confianca">
-        <div className="trust-heading reveal"><span>04 · O compromisso Leolindo</span><h2>A confiança não vem depois da venda. <em>Faz parte do produto.</em></h2><p>Num pacote premium, contrato, provas da propriedade, mecanismo de reembolso e rasto profissional de pagamento não são detalhes administrativos. São parte da experiência.</p></div>
-      </section>
-
       <section className="faq section-pad" id="duvidas">
-        <div className="faq-heading reveal"><span>05 · Perguntas honestas</span><h2>Decidir bem também faz parte da experiência.</h2></div>
+        <div className="faq-heading reveal"><span>04 · Perguntas honestas</span><h2>Decidir bem também faz parte da experiência.</h2></div>
         <div className="faq-list reveal">{faqs.map(([question, answer], index) => <article className={openFaq === index ? "open" : ""} key={question}><button onClick={() => setOpenFaq(openFaq === index ? null : index)} aria-expanded={openFaq === index}><span>{question}</span><ChevronDown /></button><div className="faq-answer"><p>{answer}</p></div></article>)}</div>
       </section>
 
