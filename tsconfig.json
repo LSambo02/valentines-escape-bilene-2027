@@ -48,6 +48,11 @@
     ".wrangler",
     ".sites-runtime",
     "outputs",
-    "work"
+    "work",
+    "components",
+    "hooks",
+    "vendor",
+    "backups",
+    "lib/connector-errors.mts"
   ]
 }

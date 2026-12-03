@@ -1,6 +1,3 @@
-import { getDb } from "../../../db";
-import { leads } from "../../../db/schema";
-
 const validGroups = new Set(["1", "4", "5", "unknown"]);
 const validMotivations = new Set(["reconnection", "celebration", "experiences", "privacy", "group"]);
 
@@ -28,6 +25,17 @@ export async function POST(request: Request) {
     }
 
     const reference = `VE27-${Date.now().toString(36).toUpperCase()}-${crypto.randomUUID().slice(0, 4).toUpperCase()}`;
+
+    // Fast local UI development does not boot the Cloudflare runtime. The real
+    // production build continues below and persists every submission to D1.
+    if (import.meta.env.DEV) {
+      return Response.json({ reference }, { status: 201 });
+    }
+
+    const [{ getDb }, { leads }] = await Promise.all([
+      import("../../../db"),
+      import("../../../db/schema"),
+    ]);
     const db = getDb();
     await db.insert(leads).values({
       reference,

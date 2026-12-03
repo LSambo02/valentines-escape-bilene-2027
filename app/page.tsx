@@ -1,182 +1,190 @@
 "use client";
 
-import {
-  ArrowRight, CalendarDays, Car, Check, ChevronDown, CircleAlert, FileCheck2,
-  GlassWater, Heart, House, LockKeyhole, MapPin, Menu, MessageCircle, Music2,
-  ShieldCheck, Ship, Sun, Users, Utensils, X,
-} from "lucide-react";
-import { FormEvent, useEffect, useState } from "react";
+import { useMemo, useState, type SVGProps } from "react";
 
-type Plan = "1" | "4" | "5" | "unknown";
-const WHATSAPP_NUMBER = "";
+const WHATSAPP_NUMBER = "258869680120";
+const SITE_URL = "https://valentines-escape-bilene-2027.poetic-boot-3961.chatgpt.site";
 
-const inclusions = [
-  { icon: House, title: "3 noites de alojamento privado", text: "Estadia seleccionada de 12 a 15 de Fevereiro numa propriedade reservada para o grupo.", tone: "sand" },
-  { icon: Utensils, title: "Jantar de São Valentim com chef", text: "Menu especial, serviço à mesa, bartender, decoração cuidada e música ao vivo.", tone: "rose" },
-  { icon: Car, title: "Aventura 4×4 & passeio de barco", text: "Percurso guiado e saída de barco / ocean safari com operadores licenciados.", tone: "lagoon" },
-  { icon: Sun, title: "Passeio a cavalo ao pôr do sol", text: "Experiência guiada na praia no dia 14, ajustada ao ritmo do casal.", tone: "sunset" },
-  { icon: Heart, title: "Conexão na praia", text: "Sessão matinal orientada de yoga, respiração ou dinâmica a dois à beira-mar.", tone: "paper" },
-  { icon: GlassWater, title: "Gastronomia & welcome kit", text: "Welcome drinks, jantar de abertura, 3 pequenos-almoços, frutas, snacks, água e gelo.", tone: "paper" },
-  { icon: Ship, title: "Transfers locais incluídos", text: "Transporte terrestre local necessário para as actividades previstas no programa.", tone: "paper" },
-  { icon: ShieldCheck, title: "Apoio operacional dedicado", text: "Equipa Leolindo no local para coordenar segurança, horários, fornecedores e privacidade.", tone: "paper" },
-];
-
-const itinerary = [
-  { date: "12 Fev", day: "Sexta", title: "Chegada & acolhimento", text: "Check-in a partir das 16h00, welcome kits, drinks de boas-vindas e jantar especial de abertura às 20h30." },
-  { date: "13 Fev", day: "Sábado", title: "Conexão & aventura", text: "Sessão de conexão na praia, pequeno-almoço, expedição 4×4, passeio de barco e tarde livre para descansar." },
-  { date: "14 Fev", day: "Domingo", title: "A grande celebração", text: "Manhã livre a dois, passeio a cavalo ao pôr do sol e jantar de São Valentim com chef e música ao vivo." },
-  { date: "15 Fev", day: "Segunda", title: "Despedida", text: "Pequeno-almoço tranquilo, tempo para as últimas fotografias e check-out sem pressa." },
-];
-
-const plans = [
-  { id: "1" as Plan, eyebrow: "Escapadinha a dois", title: "1 casal", description: "Para quem procura uma experiência intimista, com cada detalhe coordenado.", price: "114.500 MZN", per: "por casal", badge: "", cta: "Solicitar proposta & reservar", whatsapp: "Olá! Vi o Valentine's Escape 2027 para 1 casal (114.500 MZN) e gostaria de saber mais detalhes." },
-  { id: "4" as Plan, eyebrow: "Grupo de amigos", title: "4 casais", description: "Vocês e três casais próximos partilham uma edição íntima com uma condição especial.", price: "410.800 MZN", per: "total · 102.700 MZN por casal", badge: "Poupança conjunta de 47.200 MZN", cta: "Reservar para 4 casais", whatsapp: "Olá! Tenho interesse no pacote de 4 casais com desconto para o Valentine's Escape 2027." },
-  { id: "5" as Plan, eyebrow: "Privatização total", title: "5 casais", description: "A casa fica reservada para o vosso círculo, sem outros participantes na experiência.", price: "478.000 MZN", per: "total · 95.600 MZN por casal", badge: "100% privada · poupança de 94.500 MZN", cta: "Privatizar para 5 casais", whatsapp: "Olá! Queremos saber como funciona a privatização total para 5 casais no Valentine's Escape 2027." },
-];
-
-const faqs = [
-  ["As imagens da casa são reais?", "A imagem principal é editorial e está identificada como tal. Antes de qualquer pagamento, receberá o nome verificável da propriedade, fotografias actuais, vídeo contínuo, configuração dos quartos e contacto de gestão."],
-  ["Preciso pagar para receber a proposta?", "Não. Manifestar interesse permite receber o dossier e conversar com a equipa. A reserva só avança depois de validar a proposta, o contrato e a propriedade."],
-  ["Como é confirmado o evento?", "A edição é confirmada com o mínimo de três casais inscritos. O contrato define a data de confirmação, os critérios e o procedimento aplicável caso o mínimo não seja atingido."],
-  ["E se uma actividade não puder acontecer?", "Condições meteorológicas e segurança podem exigir nova janela ou substituição por uma experiência comparável. O procedimento estará definido no contrato."],
-  ["O transporte até Bilene está incluído?", "Não. A viagem entre a cidade de origem e Bilene não está incluída. Os transfers locais necessários para as actividades do programa estão incluídos."],
-  ["Como funciona o reembolso?", "Os casos elegíveis, prazos e método de devolução são definidos no contrato antes do primeiro pagamento. Cada pagamento recebe uma referência e confirmação formal."],
-];
-
-function whatsappHref(message: string) {
-  const destination = WHATSAPP_NUMBER ? `/${WHATSAPP_NUMBER}` : "";
-  return `https://wa.me${destination}?text=${encodeURIComponent(message)}`;
+function whatsappLink(message: string) {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
+
+function Icon({ name, ...props }: SVGProps<SVGSVGElement> & { name: string }) {
+  const paths: Record<string, React.ReactNode> = {
+    menu: <path d="M4 7h16M4 12h16M4 17h16" />,
+    close: <path d="m6 6 12 12M18 6 6 18" />,
+    message: <><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.6 9.6 0 0 1-4.1-1.2L3 20l1.4-4.6A8.5 8.5 0 1 1 21 11.5Z" /><path d="M8.6 9.2c.7 2.7 2.2 4.2 4.9 5" /></>,
+    check: <path d="m5 12 4 4L19 6" />,
+    chevron: <path d="m7 10 5 5 5-5" />,
+    pin: <><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></>,
+  };
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>{paths[name]}</svg>;
+}
+
+const serviceStories = [
+  {
+    eyebrow: "Companies & teams",
+    title: "Retreats that bring people closer.",
+    text: "From leadership sessions to team gatherings, we coordinate accommodation, atmosphere, programming and local support so your group can focus on what matters.",
+    image: "/assets/leolindo-corporate-retreat.webp",
+    alt: "Team gathered for an open-air corporate retreat beside the Bilene lagoon",
+    bullets: ["Event planning", "Sound, lighting and setup", "Activity programming", "Stay coordination"],
+    prompt: "Hello, Leolindo! I would like to organise a corporate event or team retreat in Bilene. Can you help me prepare a proposal?",
+  },
+  {
+    eyebrow: "Families, friends & couples",
+    title: "Moments that deserve more intention.",
+    text: "A special dinner, proposal, birthday or simply a few memorable days together — we shape the occasion and take care of the details.",
+    image: "/assets/valentines-dinner-evening.webp",
+    alt: "Special sunset dinner prepared in Bilene",
+    bullets: ["Personalised décor", "Intimate dinners and settings", "Beach celebrations", "Partner coordination"],
+    prompt: "Hello, Leolindo! I want to organise a special moment for family, friends or a couple in Bilene. Can you help me explore the options?",
+  },
+  {
+    eyebrow: "Tours & stays",
+    title: "Bilene, experienced your way.",
+    text: "Already have accommodation or still deciding? We organise complete days, tours and local experiences for groups, families, friends and couples.",
+    image: "/assets/leolindo-boat-experience.webp",
+    alt: "Family and friends enjoying a boat trip on the Bilene lagoon",
+    bullets: ["Boat trips", "Stay support", "Personalised activities", "Local coordination"],
+    prompt: "Hello, Leolindo! I am planning a trip to Bilene and would like help with tours, activities or accommodation.",
+  },
+];
+
+const capabilities = ["Personalised décor", "Sound and event setup", "Professional lighting", "Boat trips", "Stay support", "Partner coordination", "Buffet tableware"];
+
+const inspirations = [
+  { duration: "1 day", title: "A celebration with meaning", text: "A warm welcome, personalised setting, special meal and a tour or activity chosen for your group." },
+  { duration: "2 days", title: "Quality time together", text: "A well-coordinated arrival, lagoon experiences, a prepared dinner and a second day without rushing." },
+  { duration: "3 days", title: "A retreat with room to connect", text: "Accommodation, team sessions, activities, social moments and local support from beginning to end." },
+];
+
+const faqItems = [
+  ["Do I need to have accommodation already?", "No. We can work with accommodation you have already chosen or help coordinate your stay as part of the experience."],
+  ["Can I book only one service?", "Yes. We can support one specific moment or coordinate the complete experience, depending on what you need."],
+  ["How is pricing calculated?", "Every proposal is tailored to the group, duration, services and partner availability. We first understand your idea, then present suitable options."],
+  ["How early should I contact you?", "The earlier the better, especially for groups and popular dates. For short-notice requests, contact us and we will quickly confirm what is still possible."],
+  ["Do you work with corporate groups?", "Yes. We plan retreats, meetings and team moments, including accommodation support, event setup, programming and local coordination."],
+];
+
+const optionLabels = {
+  occasion: { family: "Family or friends", couple: "Couple / special moment", company: "Company / team", other: "Still deciding" },
+  days: { "1": "1 day", "2": "2 days", "3+": "3 days or more" },
+  group: { "2-5": "2–5 people", "6-12": "6–12 people", "13+": "13 or more" },
+  stay: { yes: "Already booked", no: "Not yet", help: "We need support" },
+};
+
+function getStructuredData() { return [
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    name: "Leolindo Production, Events & Services",
+    alternateName: "Leolindo Serviços",
+    description: "Local concierge for events, corporate retreats, special occasions, tours, activities and stay support in Bilene, Mozambique.",
+    image: `${SITE_URL}/assets/leolindo-social-preview.png`,
+    logo: `${SITE_URL}/assets/leolindo-logo-transparent.png`,
+    url: SITE_URL,
+    telephone: "+258869680120",
+    address: { "@type": "PostalAddress", addressLocality: "Bilene", addressCountry: "MZ" },
+    areaServed: { "@type": "Place", name: "Bilene, Mozambique" },
+    sameAs: ["https://www.instagram.com/leolindo_servicos"],
+    knowsLanguage: ["en", "pt"],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Bilene concierge services",
+      itemListElement: ["Event planning", "Corporate retreats", "Special occasions", "Boat trips", "Stay support", "Personalised décor", "Sound and lighting", "Local coordination"].map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name, areaServed: "Bilene" } })),
+    },
+  },
+  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqItems.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) },
+]; }
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const [selectedPlan, setSelectedPlan] = useState<Plan>("1");
-  const [submitting, setSubmitting] = useState(false);
-  const [success, setSuccess] = useState<{ reference: string } | null>(null);
-  const [error, setError] = useState("");
-  const [showMobileCta, setShowMobileCta] = useState(false);
+  const [occasion, setOccasion] = useState<keyof typeof optionLabels.occasion>("family");
+  const [days, setDays] = useState<keyof typeof optionLabels.days>("2");
+  const [group, setGroup] = useState<keyof typeof optionLabels.group>("6-12");
+  const [stay, setStay] = useState<keyof typeof optionLabels.stay>("yes");
+  const [needs, setNeeds] = useState<string[]>(["Activities and tours"]);
 
-  useEffect(() => {
-    const reveal = new IntersectionObserver((entries) => entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add("is-visible")), { threshold: 0.1 });
-    document.querySelectorAll(".reveal").forEach((el) => reveal.observe(el));
-    const onScroll = () => setShowMobileCta(window.scrollY > 560);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => { reveal.disconnect(); window.removeEventListener("scroll", onScroll); };
-  }, []);
+  const message = useMemo(() => [
+    "Hello, Leolindo! I am planning an experience in Bilene.", "",
+    `Occasion: ${optionLabels.occasion[occasion]}`,
+    `Duration: ${optionLabels.days[days]}`,
+    `Group: ${optionLabels.group[group]}`,
+    `Accommodation: ${optionLabels.stay[stay]}`,
+    `I would like help with: ${needs.length ? needs.join(", ") : "still deciding"}`,
+    "", "Can you help me prepare a proposal?",
+  ].join("\n"), [occasion, days, group, stay, needs]);
 
-  function choosePlan(plan: Plan) {
-    setSelectedPlan(plan);
-    const dataLayer = (window as Window & { dataLayer?: Record<string, string>[] }).dataLayer;
-    dataLayer?.push({ event: "InitiateCheckout", package: plan });
-    window.dispatchEvent(new CustomEvent("leolindo:InitiateCheckout", { detail: { package: plan } }));
-    document.querySelector("#interesse")?.scrollIntoView({ behavior: "smooth" });
-  }
-
-  async function submitInterest(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault(); setSubmitting(true); setError("");
-    const form = event.currentTarget;
-    try {
-      const response = await fetch("/api/leads", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(Object.fromEntries(new FormData(form).entries())) });
-      const result = (await response.json()) as { reference?: string; error?: string };
-      if (!response.ok || !result.reference) throw new Error(result.error || "Não foi possível enviar o pedido.");
-      setSuccess({ reference: result.reference }); form.reset();
-    } catch (reason) { setError(reason instanceof Error ? reason.message : "Não foi possível enviar o pedido."); }
-    finally { setSubmitting(false); }
-  }
+  const toggleNeed = (need: string) => setNeeds((current) => current.includes(need) ? current.filter((item) => item !== need) : [...current, need]);
 
   return (
-    <main>
-      <nav className="nav-shell" aria-label="Navegação principal">
-        <a className="brand" href="#top" aria-label="Leolindo — início"><img src="/assets/leolindo-logo.png" alt="Leolindo Produção, Eventos & Serviços" /></a>
-        <div className={`nav-links ${menuOpen ? "open" : ""}`}>
-          <a href="#incluido" onClick={() => setMenuOpen(false)}>Incluído</a><a href="#programa" onClick={() => setMenuOpen(false)}>Programa</a><a href="#investimento" onClick={() => setMenuOpen(false)}>Investimento</a><a href="#confianca" onClick={() => setMenuOpen(false)}>Confiança</a>
-        </div>
-        <a className="nav-cta" href="#investimento">Ver opções <ArrowRight size={16} /></a>
-        <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen}>{menuOpen ? <X /> : <Menu />}</button>
-      </nav>
+    <main lang="en">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(getStructuredData()) }} />
+      <header className="site-header">
+        <a className="brand" href="#home" aria-label="Leolindo Services — home"><img src="/assets/leolindo-logo-transparent.png" alt="Leolindo Production, Events and Services" /></a>
+        <nav className={menuOpen ? "nav-links is-open" : "nav-links"} aria-label="Main navigation">
+          <a href="#services" onClick={() => setMenuOpen(false)}>Services</a>
+          <a href="#inspiration" onClick={() => setMenuOpen(false)}>Inspiration</a>
+          <a href="#how-it-works" onClick={() => setMenuOpen(false)}>How it works</a>
+          <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
+          <div className="language-switch" aria-label="Language"><a className="is-active" href="/" hrefLang="en" aria-current="page">EN</a><a href="/pt" hrefLang="pt-MZ">PT</a></div>
+          <a className="button button-dark nav-cta" href="#enquiry" onClick={() => setMenuOpen(false)}>Request a proposal</a>
+        </nav>
+        <button className="menu-button" type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}><Icon name={menuOpen ? "close" : "menu"} /></button>
+      </header>
 
-      <section className="hero" id="top">
-        <img className="hero-photo" src="/assets/bilene-valentines-hero.png" alt="Casal junto à lagoa ao pôr do sol, numa representação editorial da experiência" />
+      <section className="hero" id="home">
+        <div className="hero-media"><img src="/assets/leolindo-bilene-concierge-hero.webp" alt="A family arriving at a thoughtfully prepared welcome beside the Bilene lagoon" fetchPriority="high" /></div>
         <div className="hero-shade" />
         <div className="hero-content">
-          <div className="limited-badge"><span className="pulse" /> Edição privada · limitada a apenas 5 casais</div>
-          <p className="hero-date"><CalendarDays size={17} /> Bilene · 12–15 de Fevereiro de 2027</p>
-          <h1>3 noites de privacidade à beira-mar: <em>jantar com chef, passeio a cavalo e aventura 4×4 a dois.</em></h1>
-          <p className="hero-lead">De 12 a 15 de Fevereiro de 2027. Uma escapadinha íntima com tudo coordenado para celebrarem o amor com tempo, intenção e zero preocupações.</p>
-          <div className="hero-actions"><a className="button primary" href="#programa">Ver programa & investimento <ArrowRight size={19} /></a><span><FileCheck2 size={17} /> Contrato e dossier verificável</span></div>
-          <p className="hero-assurance">Organização formal · Leolindo Limitada</p>
+          <p className="eyebrow eyebrow-light"><Icon name="pin" /> Local concierge · Bilene</p>
+          <h1>Coming to Bilene?<br />We’ll take care of the rest.</h1>
+          <p className="hero-lead">Whether your accommodation is booked or not, we turn your idea into a well-coordinated experience for families, friends, couples and teams.</p>
+          <div className="hero-actions"><a className="button button-gold" href={whatsappLink("Hello, Leolindo! I am planning a trip to Bilene and would like to know how you can help.")} target="_blank" rel="noreferrer"><Icon name="message" /> Plan on WhatsApp</a><a className="text-link light" href="#services">Explore the possibilities</a></div>
         </div>
-        <p className="image-note">Ambiente ilustrativo da experiência — não representa a propriedade</p>
+        <div className="hero-proof" aria-label="Service areas"><span>Events</span><span>Stays</span><span>Experiences</span></div>
       </section>
 
-      <section className="intro-strip" aria-label="Informação essencial">
-        <div><MapPin /><span>Bilene</span></div><div><CalendarDays /><span>3 noites</span></div><div><Users /><span>Apenas 5 casais</span></div><div><LockKeyhole /><span>Contrato antes de pagar</span></div>
+      <section className="intro section">
+        <p className="eyebrow">From idea to execution</p>
+        <div className="intro-grid"><h2>Bilene is the destination.<br />The experience is what we make happen.</h2><div><p>Leolindo is the local team connecting people, places and trusted partners to create days that flow naturally.</p><p>Tell us who is coming, how long you have and what you would love to experience. We shape the rest around you.</p></div></div>
       </section>
 
-      <section className="included section-pad" id="incluido">
-        <header className="section-title reveal"><span>01 · Tudo coordenado</span><h2>Tudo pensado para vocês dois.<br /><em>Sem correr atrás da logística.</em></h2><p>Do check-in ao último pequeno-almoço, cada detalhe foi desenhado para máxima conexão, conforto e tranquilidade.</p></header>
-        <div className="inclusion-grid">
-          {inclusions.map(({ icon: Icon, title, text, tone }, index) => <article className={`inclusion-card ${tone} reveal`} key={title} style={{ transitionDelay: `${(index % 4) * 55}ms` }}><div className="card-index">0{index + 1}</div><Icon aria-hidden="true" /><h3>{title}</h3><p>{text}</p></article>)}
-        </div>
-        <aside className="transparency-note reveal"><CircleAlert /><p><strong>Para planear sem surpresas:</strong> não estão incluídos o transporte entre a cidade de origem e Bilene, almoço/jantar do dia 13, almoço do dia 14, bebidas premium fora do menu e fotografia privada. Estes itens só serão adicionados se forem solicitados.</p></aside>
+      <section className="services section" id="services">
+        <div className="section-heading"><div><p className="eyebrow">What brings you to Bilene?</p><h2>A different reason.<br />The same care in every detail.</h2></div><p>We do not sell a fixed package. We bring together the right services for your occasion, your group and the pace you want.</p></div>
+        <div className="story-list">{serviceStories.map((service, index) => <article className="story" key={service.title}><div className="story-image"><img src={service.image} alt={service.alt} loading="lazy" /></div><div className="story-copy"><p className="eyebrow">{service.eyebrow}</p><h3>{service.title}</h3><p>{service.text}</p><ul>{service.bullets.map((bullet) => <li key={bullet}><Icon name="check" />{bullet}</li>)}</ul><a className="text-link" href={whatsappLink(service.prompt)} target="_blank" rel="noreferrer">Talk to us about this</a></div><span className="story-index">{String(index + 1).padStart(2, "0")}</span></article>)}</div>
       </section>
 
-      <section className="program section-pad" id="programa">
-        <div className="program-head reveal"><span>02 · O ritmo da experiência</span><h2>Quatro dias desenhados <em>sem pressas.</em></h2><p>A programação protege os momentos principais e deixa espaço real para descansarem e estarem juntos.</p></div>
-        <div className="itinerary">{itinerary.map((item, index) => <article className="day-row reveal" key={item.date}><div className="day-number">{index + 1}</div><div className="day-date"><strong>{item.date}</strong><span>{item.day}</span></div><div className="day-copy"><h3>{item.title}</h3><p>{item.text}</p></div></article>)}</div>
-        <p className="schedule-note">O horário final pode ser ajustado às condições meteorológicas e de segurança, mantendo o valor e a intenção da experiência.</p>
+      <section className="capabilities"><div className="section capabilities-inner"><p className="eyebrow eyebrow-light">One local network, many possibilities</p><div className="capability-grid">{capabilities.map((item) => <div key={item}><span className="cap-dot" />{item}</div>)}</div></div></section>
+
+      <section className="inspiration section" id="inspiration">
+        <div className="section-heading"><div><p className="eyebrow">1, 2 or 3 days?</p><h2>Start with the time you have.<br />We’ll give it intention.</h2></div><p>These are simply ways to imagine the experience. Your final programme begins with a conversation.</p></div>
+        <div className="inspiration-grid">{inspirations.map((item) => <article key={item.duration}><span>{item.duration}</span><h3>{item.title}</h3><p>{item.text}</p><a href="#enquiry" className="text-link">Create my version</a></article>)}</div>
       </section>
 
-      <section className="scarcity" aria-label="Disponibilidade limitada">
-        <div className="scarcity-lock"><LockKeyhole /></div><div><span>Disponibilidade real</span><h2>Apenas 5 vagas. Não abriremos lugares extra.</h2></div><p>Para preservar o serviço e a intimidade, a edição fecha ao atingir cinco casais. O evento é confirmado com o mínimo de três casais inscritos.</p>
-      </section>
+      <section className="process" id="how-it-works"><div className="section process-inner"><div className="process-heading"><p className="eyebrow eyebrow-light">How it works</p><h2>A simple conversation.<br />An experience made for you.</h2></div><div className="process-steps"><article><span>First</span><h3>Tell us your idea</h3><p>When you are coming, who is joining, how long you have and what you want to celebrate or experience.</p></article><article><span>Then</span><h3>We shape the proposal</h3><p>We combine services, partners and a programme around your priorities and budget.</p></article><article><span>In Bilene</span><h3>We coordinate locally</h3><p>We align the details so your group can be present and enjoy the experience.</p></article></div></div></section>
 
-      <section className="pricing section-pad" id="investimento">
-        <header className="section-title reveal"><span>03 · Investimento transparente</span><h2>Escolham como querem <em>celebrar.</em></h2><p>Valores claros, contrato formal e pagamento faseado. O primeiro clique apenas solicita a proposta — não efectua cobrança.</p></header>
-        <div className="payment-line reveal"><span>Plano de pagamento</span><strong>50% na reserva</strong><i /><strong>25% até 15 Dez 2026</strong><i /><strong>25% até 29 Jan 2027</strong></div>
-        <div className="plan-grid">
-          {plans.map((plan, index) => <article className={`plan-card reveal ${plan.id === "5" ? "featured" : ""}`} key={plan.id} style={{ transitionDelay: `${index * 70}ms` }}>
-            {plan.badge && <div className="plan-badge">{plan.badge}</div>}<span className="plan-eyebrow">{plan.eyebrow}</span><h3>{plan.title}</h3><p>{plan.description}</p><div className="price"><strong>{plan.price}</strong><span>{plan.per}</span></div>
-            <button className="button primary full" type="button" onClick={() => choosePlan(plan.id)}>{plan.cta} <ArrowRight size={18} /></button>
-            <a className="whatsapp-link" href={whatsappHref(plan.whatsapp)} target="_blank" rel="noreferrer"><MessageCircle size={18} />{plan.id === "1" ? "Tirar dúvidas no WhatsApp" : plan.id === "4" ? "Falar sobre grupo" : "Consultar privatização"}</a>
-          </article>)}
-        </div>
-        <p className="group-rule">Os benefícios de grupo aplicam-se apenas a reservas conjuntas do mesmo grupo e não são retroactivos.</p>
-      </section>
+      <section className="local section" id="about"><div className="local-mark">L</div><div className="local-copy"><p className="eyebrow">Leolindo Services</p><h2>A local team between the idea and the execution.</h2><p>Production, events and services in Bilene, brought together through one point of coordination. We understand the local context, work with local partners and follow every experience with care.</p><a className="text-link" href="#enquiry">Start planning</a></div><blockquote>“From planning to execution, we take care of the details so you can enjoy the best of Bilene.”</blockquote></section>
 
-      <section className="trust section-pad" id="confianca">
-        <div className="trust-heading reveal"><span>04 · O compromisso Leolindo</span><h2>A confiança não vem depois da venda. <em>Faz parte do produto.</em></h2><p>Num pacote premium, contrato, provas da propriedade, mecanismo de reembolso e rasto profissional de pagamento não são detalhes administrativos. São parte da experiência.</p></div>
-        <div className="trust-layout">
-          <article className="evidence-card reveal"><div className="evidence-icon"><ShieldCheck /></div><h3>Sem fotografias falsas. Sem promessas vagas.</h3><p>Antes de qualquer pagamento, o casal recebe o dossier com o nome verificável da propriedade, fotografias actuais, vídeo contínuo, plano de energia e água, configuração dos quartos e informação dos operadores.</p><div className="property-status"><span className="status-dot" /><div><strong>Propriedade em validação final</strong><small>A prova específica será entregue antes da reserva.</small></div></div></article>
-          <article className="process-card reveal"><span>Um processo simples</span><ol><li><b>01</b><div><strong>Recepção do dossier</strong><p>Informação completa e verificável.</p></div></li><li><b>02</b><div><strong>Conversa de qualificação</strong><p>Perguntas, expectativas e adequação.</p></div></li><li><b>03</b><div><strong>Contrato formal</strong><p>Termos, inclusões e política de reembolso.</p></div></li><li><b>04</b><div><strong>Pagamento com recibo</strong><p>Canal formal, referência e confirmação.</p></div></li></ol></article>
-        </div>
-        <div className="testimony-policy reveal"><Music2 /><div><strong>Sobre avaliações de clientes</strong><p>Não publicamos depoimentos genéricos ou atribuídos a pessoas fictícias. Avaliações reais de eventos anteriores serão acrescentadas apenas com confirmação e autorização dos clientes.</p></div></div>
-      </section>
+      <section className="enquiry" id="enquiry"><div className="section enquiry-grid"><div className="enquiry-intro"><p className="eyebrow eyebrow-light">Your starting point</p><h2>Tell us the essentials.<br />We’ll continue on WhatsApp.</h2><p>Choose a few options and we will open a conversation with the context needed to guide you.</p><div className="direct-contact"><span>Prefer to speak directly?</span><a href="tel:+258869680120">+258 86 968 0120</a><a href="tel:+258822511278">+258 82 251 1278</a><a href="tel:+258864741920">+258 86 474 1920</a></div></div><div className="enquiry-builder">
+        <ChoiceGroup label="What are you planning?" value={occasion} options={optionLabels.occasion} onChange={(v) => setOccasion(v as keyof typeof optionLabels.occasion)} />
+        <ChoiceGroup label="How much time do you have?" value={days} options={optionLabels.days} onChange={(v) => setDays(v as keyof typeof optionLabels.days)} />
+        <ChoiceGroup label="How many people?" value={group} options={optionLabels.group} onChange={(v) => setGroup(v as keyof typeof optionLabels.group)} />
+        <ChoiceGroup label="Is accommodation booked?" value={stay} options={optionLabels.stay} onChange={(v) => setStay(v as keyof typeof optionLabels.stay)} />
+        <fieldset className="choice-group"><legend>What would you like help with?</legend><div className="choice-options needs-options">{["Accommodation", "Event or décor", "Activities and tours", "Meals and atmosphere", "Complete coordination"].map((need) => <button type="button" key={need} className={needs.includes(need) ? "choice is-selected" : "choice"} aria-pressed={needs.includes(need)} onClick={() => toggleNeed(need)}><Icon name="check" />{need}</button>)}</div></fieldset>
+        <a className="button button-gold submit-whatsapp" href={whatsappLink(message)} target="_blank" rel="noreferrer"><Icon name="message" /> Send enquiry on WhatsApp</a><p className="privacy-note">No forms and no commitment. The message opens in WhatsApp for you to review before sending.</p>
+      </div></div></section>
 
-      <section className="faq section-pad" id="duvidas">
-        <div className="faq-heading reveal"><span>05 · Perguntas honestas</span><h2>Decidir bem também faz parte da experiência.</h2></div>
-        <div className="faq-list reveal">{faqs.map(([question, answer], index) => <article className={openFaq === index ? "open" : ""} key={question}><button onClick={() => setOpenFaq(openFaq === index ? null : index)} aria-expanded={openFaq === index}><span>{question}</span><ChevronDown /></button><div className="faq-answer"><p>{answer}</p></div></article>)}</div>
-      </section>
+      <section className="faq section"><div className="faq-heading"><p className="eyebrow">Before we begin</p><h2>Frequently asked questions</h2></div><div className="faq-list">{faqItems.map(([question, answer], index) => <article className={openFaq === index ? "faq-item is-open" : "faq-item"} key={question}><button type="button" aria-expanded={openFaq === index} onClick={() => setOpenFaq(openFaq === index ? null : index)}><span>{question}</span><Icon name="chevron" /></button><div className="faq-answer"><p>{answer}</p></div></article>)}</div></section>
 
-      <section className="interest section-pad" id="interesse">
-        <div className="interest-copy reveal"><span>Pedido de proposta</span><h2>O próximo passo <em>não é pagar.</em></h2><p>É receber o dossier, conversar com a equipa e confirmar se esta edição faz sentido para a vossa relação.</p><div className="no-payment"><LockKeyhole /><div><strong>Sem pagamento agora</strong><small>O pedido não cria uma reserva nem obrigação financeira.</small></div></div></div>
-        <form className="lead-form reveal" onSubmit={submitInterest}>
-          <input className="honeypot" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-          <label><span>Nome do casal *</span><input name="coupleName" required minLength={3} placeholder="Ex.: Amélia & Carlos" /></label>
-          <div className="field-row"><label><span>WhatsApp *</span><input name="whatsapp" required inputMode="tel" placeholder="+258 84 000 0000" /></label><label><span>E-mail</span><input name="email" type="email" placeholder="nome@email.com" /></label></div>
-          <label><span>Opção que querem conhecer</span><select name="groupSize" value={selectedPlan} onChange={(event) => setSelectedPlan(event.target.value as Plan)}><option value="1">Escapadinha a dois — 1 casal</option><option value="4">Grupo de amigos — 4 casais</option><option value="5">Privatização total — 5 casais</option><option value="unknown">Ainda não sabemos</option></select></label>
-          <label><span>O que mais vos atrai?</span><select name="motivation" defaultValue="reconnection"><option value="reconnection">Tempo e reconexão a dois</option><option value="celebration">Celebrar uma data importante</option><option value="experiences">As experiências e actividades</option><option value="privacy">Privacidade e curadoria</option><option value="group">Viver a experiência com amigos</option></select></label>
-          <label className="consent"><input name="consent" type="checkbox" value="yes" required /><span>Autorizo a Leolindo a contactar-me sobre esta experiência. Os meus dados não serão partilhados para outros fins.</span></label>
-          {error && <p className="form-error" role="alert">{error}</p>}
-          {success ? <div className="form-success" role="status"><Check /><div><strong>Pedido recebido.</strong><p>Referência: {success.reference}. A equipa poderá agora partilhar os detalhes.</p></div></div> : <button className="button primary full" type="submit" disabled={submitting}>{submitting ? "A enviar…" : "Tenho interesse — receber proposta"}<ArrowRight /></button>}
-          <small>Não solicitamos dados bancários nem fazemos cobranças neste formulário.</small>
-        </form>
-      </section>
-
-      <footer><img src="/assets/leolindo-logo.png" alt="Leolindo" /><p>Produção, eventos & serviços — experiências com intenção e execução responsável.</p><span>Valentine’s Escape 2027 · Bilene · @leolindo_servicos</span></footer>
-      <div className={`mobile-sticky ${showMobileCta ? "visible" : ""}`}><div><strong>114.500 MZN</strong><span>por casal · 5 vagas</span></div><a href={whatsappHref("Olá! Vi o Valentine's Escape 2027 (114.500 MZN por casal) e gostaria de receber os detalhes.")} target="_blank" rel="noreferrer"><MessageCircle /> WhatsApp</a></div>
+      <footer><div className="footer-main"><img src="/assets/leolindo-logo-transparent.png" alt="Leolindo" /><div><p>Production, Events & Services</p><span>Bilene, Mozambique</span></div><div className="footer-links"><a href="#services">Services</a><a href="#how-it-works">How it works</a><a href="#enquiry">Request a proposal</a></div><div className="footer-social"><a href="https://www.instagram.com/leolindo_servicos" target="_blank" rel="noreferrer">Instagram · @leolindo_servicos</a><a href={whatsappLink("Hello, Leolindo! I would like to plan an experience in Bilene.")} target="_blank" rel="noreferrer">WhatsApp · +258 86 968 0120</a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Leolindo Services</span><span>Complete experiences in Bilene</span></div></footer>
+      <a className="mobile-whatsapp" href={whatsappLink("Hello, Leolindo! I am planning a trip to Bilene and would like to know how you can help.")} target="_blank" rel="noreferrer"><Icon name="message" /> Plan on WhatsApp</a>
     </main>
   );
+}
+
+function ChoiceGroup({ label, value, options, onChange }: { label: string; value: string; options: Record<string, string>; onChange: (value: string) => void }) {
+  return <fieldset className="choice-group"><legend>{label}</legend><div className="choice-options">{Object.entries(options).map(([key, text]) => <button type="button" key={key} className={value === key ? "choice is-selected" : "choice"} aria-pressed={value === key} onClick={() => onChange(key)}>{text}</button>)}</div></fieldset>;
 }
