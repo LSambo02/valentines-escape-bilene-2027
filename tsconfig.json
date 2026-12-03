@@ -53,6 +53,8 @@
     "hooks",
     "vendor",
     "backups",
-    "lib/connector-errors.mts"
+    "lib/connector-errors.mts",
+    "db",
+    "drizzle.config.ts"
   ]
 }
