@@ -1,35 +1,61 @@
 "use client";
 
 import { useMemo, useState, type SVGProps } from "react";
+import { SITE_URLS } from "@/lib/site-config";
 
 const WHATSAPP_NUMBER = "258869680120";
 
-function getStructuredData() { return [
-  {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name: "Leolindo Produção, Eventos & Serviços",
-    description: "Concierge local para eventos, retiros corporativos, momentos especiais, passeios, actividades e apoio à estadia em Bilene, Moçambique.",
-    image: "https://valentines-escape-bilene-2027.poetic-boot-3961.chatgpt.site/assets/leolindo-social-preview.png",
-    logo: "https://valentines-escape-bilene-2027.poetic-boot-3961.chatgpt.site/assets/leolindo-logo-transparent.png",
-    url: "https://valentines-escape-bilene-2027.poetic-boot-3961.chatgpt.site/pt",
-    telephone: "+258869680120",
-    address: { "@type": "PostalAddress", addressLocality: "Bilene", addressCountry: "MZ" },
-    areaServed: { "@type": "Place", name: "Bilene, Moçambique" },
-    sameAs: ["https://www.instagram.com/leolindo_servicos"],
-    knowsLanguage: ["pt", "en"],
-    hasOfferCatalog: {
+function getStructuredData() { return {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@id": SITE_URLS.organizationId,
+      "@type": "Organization",
+      name: "Leolindo Production, Events & Services",
+      alternateName: "Leolindo Serviços",
+      url: SITE_URLS.home,
+      logo: SITE_URLS.logo,
+      sameAs: ["https://www.instagram.com/leolindo_servicos"],
+    },
+    {
+      "@id": SITE_URLS.websiteId,
+      "@type": "WebSite",
+      name: "Leolindo Services",
+      url: SITE_URLS.home,
+      inLanguage: ["en", "pt-MZ"],
+      publisher: { "@id": SITE_URLS.organizationId },
+    },
+    {
+      "@id": SITE_URLS.localBusinessId,
+      "@type": "LocalBusiness",
+      name: "Leolindo Produção, Eventos & Serviços",
+      alternateName: "Leolindo Services",
+      description: "Concierge local para eventos, retiros corporativos, momentos especiais, passeios, actividades e apoio à estadia em Bilene, Moçambique.",
+      image: SITE_URLS.socialImage,
+      logo: SITE_URLS.logo,
+      url: SITE_URLS.home,
+      telephone: "+258869680120",
+      address: { "@type": "PostalAddress", addressLocality: "Bilene", addressCountry: "MZ" },
+      areaServed: { "@type": "Place", name: "Bilene, Moçambique" },
+      parentOrganization: { "@id": SITE_URLS.organizationId },
+      sameAs: ["https://www.instagram.com/leolindo_servicos"],
+      knowsLanguage: ["pt-MZ", "en"],
+      hasOfferCatalog: { "@id": SITE_URLS.serviceCatalogId },
+    },
+    {
+      "@id": SITE_URLS.serviceCatalogId,
       "@type": "OfferCatalog",
       name: "Serviços de concierge em Bilene",
-      itemListElement: ["Planeamento de eventos", "Retiros corporativos", "Momentos especiais", "Passeios de barco", "Apoio à estadia", "Decoração personalizada", "Som e iluminação", "Coordenação local"].map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name, areaServed: "Bilene" } })),
+      itemListElement: ["Planeamento de eventos", "Retiros corporativos", "Momentos especiais", "Passeios de barco", "Apoio à estadia", "Decoração personalizada", "Som e iluminação", "Coordenação local"].map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name, areaServed: "Bilene", provider: { "@id": SITE_URLS.localBusinessId } } })),
     },
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqItems.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })),
-  },
-]; }
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE_URLS.portuguese}#faq`,
+      inLanguage: "pt-MZ",
+      mainEntity: faqItems.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })),
+    },
+  ],
+}; }
 
 function whatsappLink(message: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;

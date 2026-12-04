@@ -1,11 +1,9 @@
 import type { MetadataRoute } from "next";
-
-const siteUrl = "https://valentines-escape-bilene-2027.poetic-boot-3961.chatgpt.site";
+import { SITE_URLS } from "@/lib/site-config";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
   return [
-    { url: siteUrl, lastModified, changeFrequency: "monthly", priority: 1, alternates: { languages: { en: siteUrl, "pt-MZ": `${siteUrl}/pt`, "x-default": siteUrl } } },
-    { url: `${siteUrl}/pt`, lastModified, changeFrequency: "monthly", priority: 0.9, alternates: { languages: { en: siteUrl, "pt-MZ": `${siteUrl}/pt`, "x-default": siteUrl } } },
+    { url: SITE_URLS.home, alternates: { languages: { en: SITE_URLS.home, "pt-MZ": SITE_URLS.portuguese, "x-default": SITE_URLS.home } } },
+    { url: SITE_URLS.portuguese, alternates: { languages: { en: SITE_URLS.home, "pt-MZ": SITE_URLS.portuguese, "x-default": SITE_URLS.home } } },
   ];
 }

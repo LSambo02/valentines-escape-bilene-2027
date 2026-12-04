@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
+import { SITE_ORIGIN, SITE_URLS } from "@/lib/site-config";
 import "./globals.css";
 
-const siteUrl = "https://valentines-escape-bilene-2027.poetic-boot-3961.chatgpt.site";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_ORIGIN),
   title: "Bilene Concierge, Events & Experiences | Leolindo Services",
   description: "Local concierge in Bilene for corporate retreats, family gatherings, special occasions, boat trips, activities and stay coordination. Plan on WhatsApp.",
   applicationName: "Leolindo Services",
@@ -14,25 +14,25 @@ export const metadata: Metadata = {
   category: "Travel and event services",
   keywords: ["Bilene concierge", "Bilene events", "corporate retreats Mozambique", "Bilene boat trips", "Bilene accommodation support", "special occasions Bilene", "event planning Mozambique", "Leolindo Services"],
   alternates: {
-    canonical: "/",
-    languages: { "en": "/", "pt-MZ": "/pt", "x-default": "/" },
+    canonical: SITE_URLS.home,
+    languages: { "en": SITE_URLS.home, "pt-MZ": SITE_URLS.portuguese, "x-default": SITE_URLS.home },
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
   openGraph: {
     type: "website",
     locale: "en_MZ",
     alternateLocale: ["pt_MZ"],
-    url: "/",
+    url: SITE_URLS.home,
     siteName: "Leolindo Services",
     title: "Bilene, beautifully coordinated | Leolindo Services",
     description: "Local concierge for events, retreats, special occasions, tours and stays in Bilene, Mozambique.",
-    images: [{ url: "/assets/leolindo-social-preview.png", width: 1200, height: 630, alt: "Leolindo Services — Bilene concierge, events, stays and experiences" }],
+    images: [{ url: SITE_URLS.socialImage, width: 1200, height: 630, alt: "Leolindo Services — Bilene concierge, events, stays and experiences" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Bilene, beautifully coordinated | Leolindo Services",
     description: "Local concierge for events, retreats, special occasions, tours and stays in Bilene, Mozambique.",
-    images: ["/assets/leolindo-social-preview.png"],
+    images: [SITE_URLS.socialImage],
   },
   icons: {
     icon: [{ url: "/favicon.svg", type: "image/svg+xml" }, { url: "/favicon.ico", type: "image/x-icon", sizes: "64x64" }, { url: "/favicon.png", type: "image/png", sizes: "64x64" }, { url: "/icon-192.png", type: "image/png", sizes: "192x192" }],
@@ -43,6 +43,9 @@ export const metadata: Metadata = {
   other: { "geo.placename": "Bilene, Mozambique", "theme-color": "#071b2d" },
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const requestHeaders = await headers();
+  const language = requestHeaders.get("x-leolindo-document-language") === "pt-MZ" ? "pt-MZ" : "en";
+
+  return <html lang={language}><body>{children}</body></html>;
 }

@@ -1,9 +1,9 @@
 "use client";
 
 import { useMemo, useState, type SVGProps } from "react";
+import { SITE_URLS } from "@/lib/site-config";
 
 const WHATSAPP_NUMBER = "258869680120";
-const SITE_URL = "https://valentines-escape-bilene-2027.poetic-boot-3961.chatgpt.site";
 
 function whatsappLink(message: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
@@ -74,29 +74,57 @@ const optionLabels = {
   stay: { yes: "Already booked", no: "Not yet", help: "We need support" },
 };
 
-function getStructuredData() { return [
-  {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name: "Leolindo Production, Events & Services",
-    alternateName: "Leolindo Serviços",
-    description: "Local concierge for events, corporate retreats, special occasions, tours, activities and stay support in Bilene, Mozambique.",
-    image: `${SITE_URL}/assets/leolindo-social-preview.png`,
-    logo: `${SITE_URL}/assets/leolindo-logo-transparent.png`,
-    url: SITE_URL,
-    telephone: "+258869680120",
-    address: { "@type": "PostalAddress", addressLocality: "Bilene", addressCountry: "MZ" },
-    areaServed: { "@type": "Place", name: "Bilene, Mozambique" },
-    sameAs: ["https://www.instagram.com/leolindo_servicos"],
-    knowsLanguage: ["en", "pt"],
-    hasOfferCatalog: {
+function getStructuredData() { return {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@id": SITE_URLS.organizationId,
+      "@type": "Organization",
+      name: "Leolindo Production, Events & Services",
+      alternateName: "Leolindo Serviços",
+      url: SITE_URLS.home,
+      logo: SITE_URLS.logo,
+      sameAs: ["https://www.instagram.com/leolindo_servicos"],
+    },
+    {
+      "@id": SITE_URLS.websiteId,
+      "@type": "WebSite",
+      name: "Leolindo Services",
+      url: SITE_URLS.home,
+      inLanguage: ["en", "pt-MZ"],
+      publisher: { "@id": SITE_URLS.organizationId },
+    },
+    {
+      "@id": SITE_URLS.localBusinessId,
+      "@type": "LocalBusiness",
+      name: "Leolindo Production, Events & Services",
+      alternateName: "Leolindo Serviços",
+      description: "Local concierge for events, corporate retreats, special occasions, tours, activities and stay support in Bilene, Mozambique.",
+      image: SITE_URLS.socialImage,
+      logo: SITE_URLS.logo,
+      url: SITE_URLS.home,
+      telephone: "+258869680120",
+      address: { "@type": "PostalAddress", addressLocality: "Bilene", addressCountry: "MZ" },
+      areaServed: { "@type": "Place", name: "Bilene, Mozambique" },
+      parentOrganization: { "@id": SITE_URLS.organizationId },
+      sameAs: ["https://www.instagram.com/leolindo_servicos"],
+      knowsLanguage: ["en", "pt-MZ"],
+      hasOfferCatalog: { "@id": SITE_URLS.serviceCatalogId },
+    },
+    {
+      "@id": SITE_URLS.serviceCatalogId,
       "@type": "OfferCatalog",
       name: "Bilene concierge services",
-      itemListElement: ["Event planning", "Corporate retreats", "Special occasions", "Boat trips", "Stay support", "Personalised décor", "Sound and lighting", "Local coordination"].map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name, areaServed: "Bilene" } })),
+      itemListElement: ["Event planning", "Corporate retreats", "Special occasions", "Boat trips", "Stay support", "Personalised décor", "Sound and lighting", "Local coordination"].map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name, areaServed: "Bilene", provider: { "@id": SITE_URLS.localBusinessId } } })),
     },
-  },
-  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqItems.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) },
-]; }
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE_URLS.home}#faq`,
+      inLanguage: "en",
+      mainEntity: faqItems.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })),
+    },
+  ],
+}; }
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);

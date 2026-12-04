@@ -1,11 +1,14 @@
 import type { MetadataRoute } from "next";
-
-const siteUrl = "https://valentines-escape-bilene-2027.poetic-boot-3961.chatgpt.site";
+import { SITE_ORIGIN } from "@/lib/site-config";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: "*", allow: "/", disallow: ["/api/"] },
-    sitemap: `${siteUrl}/sitemap.xml`,
-    host: siteUrl,
+    rules: [
+      { userAgent: "*", allow: "/", disallow: "/api/" },
+      { userAgent: "OAI-SearchBot", allow: "/" },
+      { userAgent: "GPTBot", disallow: "/" },
+    ],
+    sitemap: `${SITE_ORIGIN}/sitemap.xml`,
+    host: SITE_ORIGIN,
   };
 }
