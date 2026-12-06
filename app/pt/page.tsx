@@ -2,6 +2,7 @@
 
 import { useMemo, useState, type SVGProps } from "react";
 import { SITE_URLS } from "@/lib/site-config";
+import { CapabilityIcon, type CapabilityIconName } from "../capability-icon";
 
 const WHATSAPP_NUMBER = "258869680120";
 
@@ -46,7 +47,7 @@ function getStructuredData() { return {
       "@id": SITE_URLS.serviceCatalogId,
       "@type": "OfferCatalog",
       name: "Serviços de concierge em Bilene",
-      itemListElement: ["Planeamento de eventos", "Retiros corporativos", "Momentos especiais", "Passeios de barco", "Apoio à estadia", "Decoração personalizada", "Som e iluminação", "Coordenação local"].map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name, areaServed: "Bilene", provider: { "@id": SITE_URLS.localBusinessId } } })),
+      itemListElement: ["Planeamento de eventos", "Retiros corporativos", "Momentos especiais", "Passeios de barco", "Apoio à estadia", "Decoração personalizada", "Som e iluminação", "Coordenação local", "Seleção de doces e salgados"].map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name, areaServed: "Bilene", provider: { "@id": SITE_URLS.localBusinessId } } })),
     },
     {
       "@type": "FAQPage",
@@ -103,7 +104,16 @@ const serviceStories = [
   },
 ];
 
-const capabilities = ["Decoração personalizada", "Som e estrutura", "Iluminação profissional", "Passeios de barco", "Apoio na estadia", "Coordenação de parceiros", "Louça para buffet"];
+const capabilities: Array<{ icon: CapabilityIconName; label: string }> = [
+  { icon: "decor", label: "Decoração personalizada" },
+  { icon: "sound", label: "Som e estrutura" },
+  { icon: "lighting", label: "Iluminação profissional" },
+  { icon: "boat", label: "Passeios de barco" },
+  { icon: "stay", label: "Apoio na estadia" },
+  { icon: "partners", label: "Coordenação de parceiros" },
+  { icon: "tableware", label: "Louça para buffet" },
+  { icon: "treats", label: "Seleção de Doces & Salgados" },
+];
 
 const inspirations = [
   { duration: "1 dia", title: "Uma celebração com significado", text: "Recepção, ambiente personalizado, refeição especial e um passeio ou actividade escolhida para o grupo." },
@@ -214,7 +224,7 @@ export default function Home() {
       <section className="capabilities">
         <div className="section capabilities-inner">
           <p className="eyebrow eyebrow-light">Uma rede, muitas possibilidades</p>
-          <div className="capability-grid">{capabilities.map((item) => <div key={item}><span className="cap-dot" />{item}</div>)}</div>
+          <ul className="capability-grid">{capabilities.map(({ icon, label }) => <li key={label}><CapabilityIcon className="capability-icon" name={icon} /><span>{label}</span></li>)}</ul>
         </div>
       </section>
 

@@ -2,6 +2,7 @@
 
 import { useMemo, useState, type SVGProps } from "react";
 import { SITE_URLS } from "@/lib/site-config";
+import { CapabilityIcon, type CapabilityIconName } from "./capability-icon";
 
 const WHATSAPP_NUMBER = "258869680120";
 
@@ -51,7 +52,16 @@ const serviceStories = [
   },
 ];
 
-const capabilities = ["Personalised décor", "Sound and event setup", "Professional lighting", "Boat trips", "Stay support", "Partner coordination", "Buffet tableware"];
+const capabilities: Array<{ icon: CapabilityIconName; label: string }> = [
+  { icon: "decor", label: "Personalised décor" },
+  { icon: "sound", label: "Sound and event setup" },
+  { icon: "lighting", label: "Professional lighting" },
+  { icon: "boat", label: "Boat trips" },
+  { icon: "stay", label: "Stay support" },
+  { icon: "partners", label: "Partner coordination" },
+  { icon: "tableware", label: "Buffet tableware" },
+  { icon: "treats", label: "Artisanal Treats & Savoury Bites" },
+];
 
 const inspirations = [
   { duration: "1 day", title: "A celebration with meaning", text: "A warm welcome, personalised setting, special meal and a tour or activity chosen for your group." },
@@ -115,7 +125,7 @@ function getStructuredData() { return {
       "@id": SITE_URLS.serviceCatalogId,
       "@type": "OfferCatalog",
       name: "Bilene concierge services",
-      itemListElement: ["Event planning", "Corporate retreats", "Special occasions", "Boat trips", "Stay support", "Personalised décor", "Sound and lighting", "Local coordination"].map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name, areaServed: "Bilene", provider: { "@id": SITE_URLS.localBusinessId } } })),
+      itemListElement: ["Event planning", "Corporate retreats", "Special occasions", "Boat trips", "Stay support", "Personalised décor", "Sound and lighting", "Local coordination", "Artisanal treats and savoury bites"].map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name, areaServed: "Bilene", provider: { "@id": SITE_URLS.localBusinessId } } })),
     },
     {
       "@type": "FAQPage",
@@ -185,7 +195,7 @@ export default function Home() {
         <div className="story-list">{serviceStories.map((service, index) => <article className="story" key={service.title}><div className="story-image"><img src={service.image} alt={service.alt} loading="lazy" /></div><div className="story-copy"><p className="eyebrow">{service.eyebrow}</p><h3>{service.title}</h3><p>{service.text}</p><ul>{service.bullets.map((bullet) => <li key={bullet}><Icon name="check" />{bullet}</li>)}</ul><a className="text-link" href={whatsappLink(service.prompt)} target="_blank" rel="noreferrer">Talk to us about this</a></div><span className="story-index">{String(index + 1).padStart(2, "0")}</span></article>)}</div>
       </section>
 
-      <section className="capabilities"><div className="section capabilities-inner"><p className="eyebrow eyebrow-light">One local network, many possibilities</p><div className="capability-grid">{capabilities.map((item) => <div key={item}><span className="cap-dot" />{item}</div>)}</div></div></section>
+      <section className="capabilities"><div className="section capabilities-inner"><p className="eyebrow eyebrow-light">One local network, many possibilities</p><ul className="capability-grid">{capabilities.map(({ icon, label }) => <li key={label}><CapabilityIcon className="capability-icon" name={icon} /><span>{label}</span></li>)}</ul></div></section>
 
       <section className="inspiration section" id="inspiration">
         <div className="section-heading"><div><p className="eyebrow">1, 2 or 3 days?</p><h2>Start with the time you have.<br />We’ll give it intention.</h2></div><p>These are simply ways to imagine the experience. Your final programme begins with a conversation.</p></div>
