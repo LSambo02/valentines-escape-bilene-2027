@@ -4,7 +4,7 @@ import { useMemo, useState, type SVGProps } from "react";
 import { SITE_URLS } from "@/lib/site-config";
 import { CapabilityIcon, type CapabilityIconName } from "./capability-icon";
 
-const WHATSAPP_NUMBER = "258869680120";
+const WHATSAPP_NUMBER = "258829680120";
 
 function whatsappLink(message: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
