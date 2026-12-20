@@ -21,6 +21,9 @@ export const SITE_ORIGIN = getSiteOrigin();
 export const SITE_URLS = {
   home: `${SITE_ORIGIN}/`,
   portuguese: `${SITE_ORIGIN}/pt`,
+  travelGuide: `${SITE_ORIGIN}/bilene-travel-guide`,
+  valentines: `${SITE_ORIGIN}/valentines-in-bilene`,
+  easter: `${SITE_ORIGIN}/easter-in-bilene`,
   socialImage: `${SITE_ORIGIN}/assets/leolindo-social-preview.png`,
   logo: `${SITE_ORIGIN}/assets/leolindo-logo-transparent.png`,
   organizationId: `${SITE_ORIGIN}/#organization`,

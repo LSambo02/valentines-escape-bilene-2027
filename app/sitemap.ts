@@ -5,5 +5,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: SITE_URLS.home, alternates: { languages: { en: SITE_URLS.home, "pt-MZ": SITE_URLS.portuguese, "x-default": SITE_URLS.home } } },
     { url: SITE_URLS.portuguese, alternates: { languages: { en: SITE_URLS.home, "pt-MZ": SITE_URLS.portuguese, "x-default": SITE_URLS.home } } },
+    { url: SITE_URLS.travelGuide, changeFrequency: "monthly", priority: 0.8 },
+    { url: SITE_URLS.valentines, changeFrequency: "yearly", priority: 0.7 },
+    { url: SITE_URLS.easter, changeFrequency: "yearly", priority: 0.7 },
   ];
 }
