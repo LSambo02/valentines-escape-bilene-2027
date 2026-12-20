@@ -113,7 +113,7 @@ function getStructuredData() { return {
       image: SITE_URLS.socialImage,
       logo: SITE_URLS.logo,
       url: SITE_URLS.home,
-      telephone: "+258869680120",
+      telephone: "+258829680120",
       address: { "@type": "PostalAddress", addressLocality: "Bilene", addressCountry: "MZ" },
       areaServed: { "@type": "Place", name: "Bilene, Mozambique" },
       parentOrganization: { "@id": SITE_URLS.organizationId },
@@ -206,7 +206,7 @@ export default function Home() {
 
       <section className="local section" id="about"><div className="local-mark">L</div><div className="local-copy"><p className="eyebrow">Leolindo Services</p><h2>A local team between the idea and the execution.</h2><p>Production, events and services in Bilene, brought together through one point of coordination. We understand the local context, work with local partners and follow every experience with care.</p><a className="text-link" href="#enquiry">Start planning</a></div><blockquote>“From planning to execution, we take care of the details so you can enjoy the best of Bilene.”</blockquote></section>
 
-      <section className="enquiry" id="enquiry"><div className="section enquiry-grid"><div className="enquiry-intro"><p className="eyebrow eyebrow-light">Your starting point</p><h2>Tell us the essentials.<br />We’ll continue on WhatsApp.</h2><p>Choose a few options and we will open a conversation with the context needed to guide you.</p><div className="direct-contact"><span>Prefer to speak directly?</span><a href="tel:+258869680120">+258 86 968 0120</a><a href="tel:+258822511278">+258 82 251 1278</a><a href="tel:+258864741920">+258 86 474 1920</a></div></div><div className="enquiry-builder">
+      <section className="enquiry" id="enquiry"><div className="section enquiry-grid"><div className="enquiry-intro"><p className="eyebrow eyebrow-light">Your starting point</p><h2>Tell us the essentials.<br />We’ll continue on WhatsApp.</h2><p>Choose a few options and we will open a conversation with the context needed to guide you.</p><div className="direct-contact"><span>Prefer to speak directly?</span><a href="tel:+258829680120">+258 82 968 0120</a><a href="tel:+258822511278">+258 82 251 1278</a><a href="tel:+258864741920">+258 86 474 1920</a></div></div><div className="enquiry-builder">
         <ChoiceGroup label="What are you planning?" value={occasion} options={optionLabels.occasion} onChange={(v) => setOccasion(v as keyof typeof optionLabels.occasion)} />
         <ChoiceGroup label="How much time do you have?" value={days} options={optionLabels.days} onChange={(v) => setDays(v as keyof typeof optionLabels.days)} />
         <ChoiceGroup label="How many people?" value={group} options={optionLabels.group} onChange={(v) => setGroup(v as keyof typeof optionLabels.group)} />
@@ -217,7 +217,7 @@ export default function Home() {
 
       <section className="faq section"><div className="faq-heading"><p className="eyebrow">Before we begin</p><h2>Frequently asked questions</h2></div><div className="faq-list">{faqItems.map(([question, answer], index) => <article className={openFaq === index ? "faq-item is-open" : "faq-item"} key={question}><button type="button" aria-expanded={openFaq === index} onClick={() => setOpenFaq(openFaq === index ? null : index)}><span>{question}</span><Icon name="chevron" /></button><div className="faq-answer"><p>{answer}</p></div></article>)}</div></section>
 
-      <footer><div className="footer-main"><img src="/assets/leolindo-logo-transparent.png" alt="Leolindo" /><div><p>Production, Events & Services</p><span>Bilene, Mozambique</span></div><div className="footer-links"><a href="#services">Services</a><a href="#how-it-works">How it works</a><a href="#enquiry">Request a proposal</a></div><div className="footer-social"><a href="https://www.instagram.com/leolindo_servicos" target="_blank" rel="noreferrer">Instagram · @leolindo_servicos</a><a href={whatsappLink("Hello, Leolindo! I would like to plan an experience in Bilene.")} target="_blank" rel="noreferrer">WhatsApp · +258 86 968 0120</a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Leolindo Services</span><span>Complete experiences in Bilene</span></div></footer>
+      <footer><div className="footer-main"><img src="/assets/leolindo-logo-transparent.png" alt="Leolindo" /><div><p>Production, Events & Services</p><span>Bilene, Mozambique</span></div><div className="footer-links"><a href="#services">Services</a><a href="#how-it-works">How it works</a><a href="#enquiry">Request a proposal</a></div><div className="footer-social"><a href="https://www.instagram.com/leolindo_servicos" target="_blank" rel="noreferrer">Instagram · @leolindo_servicos</a><a href={whatsappLink("Hello, Leolindo! I would like to plan an experience in Bilene.")} target="_blank" rel="noreferrer">WhatsApp · +258 82 968 0120</a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Leolindo Services</span><span>Complete experiences in Bilene</span></div></footer>
       <a className="mobile-whatsapp" href={whatsappLink("Hello, Leolindo! I am planning a trip to Bilene and would like to know how you can help.")} target="_blank" rel="noreferrer"><Icon name="message" /> Plan on WhatsApp</a>
     </main>
   );
