@@ -35,7 +35,7 @@ function getStructuredData() { return {
       image: SITE_URLS.socialImage,
       logo: SITE_URLS.logo,
       url: SITE_URLS.home,
-      telephone: "+258869680120",
+      telephone: "+258829680120",
       address: { "@type": "PostalAddress", addressLocality: "Bilene", addressCountry: "MZ" },
       areaServed: { "@type": "Place", name: "Bilene, Moçambique" },
       parentOrganization: { "@id": SITE_URLS.organizationId },
@@ -254,7 +254,7 @@ export default function Home() {
 
       <section className="enquiry" id="pedido">
         <div className="section enquiry-grid">
-          <div className="enquiry-intro"><p className="eyebrow eyebrow-light">O vosso ponto de partida</p><h2>Digam-nos o essencial.<br />Continuamos no WhatsApp.</h2><p>Escolham algumas opções e abriremos uma conversa já com o contexto necessário para vos orientar.</p><div className="direct-contact"><span>Preferem falar directamente?</span><a href="tel:+258869680120">+258 86 968 0120</a><a href="tel:+258822511278">+258 82 251 1278</a><a href="tel:+258864741920">+258 86 474 1920</a></div></div>
+          <div className="enquiry-intro"><p className="eyebrow eyebrow-light">O vosso ponto de partida</p><h2>Digam-nos o essencial.<br />Continuamos no WhatsApp.</h2><p>Escolham algumas opções e abriremos uma conversa já com o contexto necessário para vos orientar.</p><div className="direct-contact"><span>Preferem falar directamente?</span><a href="tel:+258829680120">+258 82 968 0120</a><a href="tel:+258822511278">+258 82 251 1278</a><a href="tel:+258864741920">+258 86 474 1920</a></div></div>
           <div className="enquiry-builder">
             <ChoiceGroup label="O que estão a planear?" value={occasion} options={optionLabels.occasion} onChange={(v) => setOccasion(v as keyof typeof optionLabels.occasion)} />
             <ChoiceGroup label="Quanto tempo têm?" value={days} options={optionLabels.days} onChange={(v) => setDays(v as keyof typeof optionLabels.days)} />
@@ -273,7 +273,7 @@ export default function Home() {
       </section>
 
       <footer>
-        <div className="footer-main"><img src="/assets/leolindo-logo-transparent.png" alt="Leolindo" /><div><p>Produção, Eventos & Serviços</p><span>Bilene, Moçambique</span></div><div className="footer-links"><a href="#servicos">Serviços</a><a href="#como-funciona">Como funciona</a><a href="#pedido">Pedir proposta</a></div><div className="footer-social"><a href="https://www.instagram.com/leolindo_servicos" target="_blank" rel="noreferrer">Instagram · @leolindo_servicos</a><a href={whatsappLink("Olá, Leolindo! Gostaria de planear uma experiência em Bilene.")} target="_blank" rel="noreferrer">WhatsApp · +258 86 968 0120</a></div></div>
+        <div className="footer-main"><img src="/assets/leolindo-logo-transparent.png" alt="Leolindo" /><div><p>Produção, Eventos & Serviços</p><span>Bilene, Moçambique</span></div><div className="footer-links"><a href="#servicos">Serviços</a><a href="#como-funciona">Como funciona</a><a href="#pedido">Pedir proposta</a></div><div className="footer-social"><a href="https://www.instagram.com/leolindo_servicos" target="_blank" rel="noreferrer">Instagram · @leolindo_servicos</a><a href={whatsappLink("Olá, Leolindo! Gostaria de planear uma experiência em Bilene.")} target="_blank" rel="noreferrer">WhatsApp · +258 82 968 0120</a></div></div>
         <div className="footer-bottom"><span>© {new Date().getFullYear()} Leolindo Serviços</span><span>Experiências completas em Bilene</span></div>
       </footer>
 
