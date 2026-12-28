@@ -137,6 +137,18 @@ footer { color: rgba(255,255,255,.72); background: #04131f; }
 .footer-main a:hover { color: var(--gold-light); }
 .footer-bottom { display: flex; justify-content: space-between; width: min(1200px, calc(100% - 96px)); margin-inline: auto; padding: 22px 0; border-top: 1px solid rgba(255,255,255,.14); color: rgba(255,255,255,.36); font-size: .72rem; }
 .mobile-whatsapp { display: none; }
+.marketing-settings { padding: 8px max(18px, 5vw) 24px; background: var(--navy); color: var(--ivory); }
+.marketing-settings button { padding: 4px 0; border: 0; background: transparent; color: inherit; text-decoration: underline; cursor: pointer; }
+.marketing-consent { position: fixed; z-index: 40; inset: auto 18px 18px auto; width: min(420px, calc(100% - 36px)); padding: 20px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); box-shadow: 0 8px 30px #071b2d33; }
+.marketing-consent h2 { margin-bottom: 8px; font-family: var(--sans); font-size: 1.15rem; font-weight: 700; letter-spacing: normal; }
+.marketing-consent p { margin-bottom: 14px; font-size: .9rem; line-height: 1.5; }
+.marketing-consent-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.marketing-consent-actions button { flex: 1 0 auto; padding: 8px 12px; border: 1px solid var(--ink); border-radius: 4px; background: transparent; color: var(--ink); font-size: .88rem; cursor: pointer; }
+.marketing-consent button:focus-visible, .marketing-settings button:focus-visible { outline: 2px solid #956f2f; outline-offset: 3px; }
+@media (max-width: 760px) {
+  .marketing-settings { padding-bottom: 86px; }
+  .marketing-consent { bottom: 78px; }
+}
 @media (max-width: 960px) {
   .section, .hero-content { width: min(100% - 48px, 760px); }
   .site-header { height: 88px; padding-inline: 24px; }

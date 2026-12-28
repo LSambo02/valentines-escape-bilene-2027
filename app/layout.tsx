@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
+import { MarketingConsent } from "@/components/marketing-consent";
 import { SITE_ORIGIN, SITE_URLS } from "@/lib/site-config";
 import "./globals.css";
 
@@ -73,6 +74,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           />
         </noscript>
         {children}
+        <MarketingConsent language={language} />
       </body>
     </html>
   );
