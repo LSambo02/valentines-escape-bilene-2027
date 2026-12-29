@@ -1,5 +1,7 @@
 "use client";
 
+import { bileneGuidePath, bileneGuides, bileneGuideSlugs } from "@/lib/bilene-guides";
+
 import { useEffect, useMemo, useState, type ReactNode, type SVGProps } from "react";
 
 const WHATSAPP_NUMBER = "258829680120";
@@ -179,6 +181,14 @@ export function GuidePage({ structuredData }: { structuredData: Record<string, u
   return <main lang="en" className="discovery-page guide-page"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} /><Header />
     <section className="hero guide-hero" id="home"><div className="hero-media"><img src="/assets/leolindo-bilene-concierge-hero.webp" alt="Visitors enjoying a welcoming setting beside the Bilene lagoon" fetchPriority="high" /></div><div className="hero-shade" /><div className="hero-content"><p className="eyebrow eyebrow-light"><Icon name="pin" /> Local guide · Bilene, Mozambique</p><h1>Everything you need to know before travelling to Bilene</h1><p className="hero-lead">A practical, honest introduction to getting there, choosing where to stay and making the most of the lagoon.</p><div className="hero-actions"><a className="button button-gold" href="#guide">Read the guide</a><a className="text-link light" href="#enquiry" onClick={() => emitEvent("enquiry_cta_click", path, campaign, "website")}>Ask a local team</a></div></div></section>
     <section className="guide-intro section" id="guide"><div><p className="eyebrow">Why Bilene</p><h2>A beach escape shaped by the lagoon.</h2></div><div><p>Bilene is close enough to Maputo for a long weekend and varied enough for a slower stay. People come for the water, relaxed days and the freedom to choose between doing very little and filling the day with local experiences.</p><p>This guide focuses on what is useful before you go. Conditions, opening hours, prices and activity availability change, so verify the details for your own dates.</p></div></section>
+    <section className="section editorial-hub" aria-labelledby="south-africa-guides">
+      <h2 id="south-africa-guides">Planning Bilene from South Africa?</h2>
+      <ul>
+        {bileneGuideSlugs.map((slug) => (
+          <li key={slug}><a href={bileneGuidePath(slug)}>{bileneGuides[slug].title}</a></li>
+        ))}
+      </ul>
+    </section>
     <nav className="guide-toc section" aria-label="In this guide"><span>In this guide</span>{sections.map((section) => <a key={section.id} href={`#${section.id}`}>{section.eyebrow}</a>)}</nav>
     <div className="guide-content section">{sections.map((section) => <section id={section.id} className="guide-section" key={section.id}><div><p className="eyebrow">{section.eyebrow}</p><h2>{section.title}</h2></div><div>{section.body}</div></section>)}</div>
     <aside className="guide-note"><div className="section"><p className="eyebrow eyebrow-light">Plan with current information</p><h2>Local conditions can change.</h2><p>Before paying or travelling, confirm current prices, inclusions, access, activity conditions and cancellation terms with the relevant provider.</p></div></aside>
