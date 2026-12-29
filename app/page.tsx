@@ -163,6 +163,7 @@ export default function Home() {
       <header className="site-header">
         <a className="brand" href="#home" aria-label="Leolindo Services — home"><img src="/assets/leolindo-logo-transparent.png" alt="Leolindo Production, Events and Services" /></a>
         <nav className={menuOpen ? "nav-links is-open" : "nav-links"} aria-label="Main navigation">
+          <a href="/bilene-travel-guide" onClick={() => setMenuOpen(false)}>Discover Bilene</a>
           <a href="#services" onClick={() => setMenuOpen(false)}>Services</a>
           <a href="#inspiration" onClick={() => setMenuOpen(false)}>Inspiration</a>
           <a href="#how-it-works" onClick={() => setMenuOpen(false)}>How it works</a>
@@ -217,7 +218,20 @@ export default function Home() {
 
       <section className="faq section"><div className="faq-heading"><p className="eyebrow">Before we begin</p><h2>Frequently asked questions</h2></div><div className="faq-list">{faqItems.map(([question, answer], index) => <article className={openFaq === index ? "faq-item is-open" : "faq-item"} key={question}><button type="button" aria-expanded={openFaq === index} onClick={() => setOpenFaq(openFaq === index ? null : index)}><span>{question}</span><Icon name="chevron" /></button><div className="faq-answer"><p>{answer}</p></div></article>)}</div></section>
 
-      <footer><div className="footer-main"><img src="/assets/leolindo-logo-transparent.png" alt="Leolindo" /><div><p>Production, Events & Services</p><span>Bilene, Mozambique</span></div><div className="footer-links"><a href="#services">Services</a><a href="#how-it-works">How it works</a><a href="#enquiry">Request a proposal</a></div><div className="footer-social"><a href="https://www.instagram.com/leolindo_servicos" target="_blank" rel="noreferrer">Instagram · @leolindo_servicos</a><a href={whatsappLink("Hello, Leolindo! I would like to plan an experience in Bilene.")} target="_blank" rel="noreferrer">WhatsApp · +258 82 968 0120</a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Leolindo Services</span><span>Complete experiences in Bilene</span></div></footer>
+      <footer>
+        <div className="footer-main">
+          <img src="/assets/leolindo-logo-transparent.png" alt="Leolindo" />
+          <div><p>Production, Events & Services</p><span>Bilene, Mozambique</span></div>
+          <div className="footer-links">
+            <a href="/bilene-travel-guide">Discover Bilene</a>
+            <a href="#services">Services</a>
+            <a href="#how-it-works">How it works</a>
+            <a href="#enquiry">Request a proposal</a>
+          </div>
+          <div className="footer-social"><a href="https://www.instagram.com/leolindo_servicos" target="_blank" rel="noreferrer">Instagram · @leolindo_servicos</a><a href={whatsappLink("Hello, Leolindo! I would like to plan an experience in Bilene.")} target="_blank" rel="noreferrer">WhatsApp · +258 82 968 0120</a></div>
+        </div>
+        <div className="footer-bottom"><span>© {new Date().getFullYear()} Leolindo Services</span><span>Complete experiences in Bilene</span></div>
+      </footer>
       <a className="mobile-whatsapp" href={whatsappLink("Hello, Leolindo! I am planning a trip to Bilene and would like to know how you can help.")} target="_blank" rel="noreferrer"><Icon name="message" /> Plan on WhatsApp</a>
     </main>
   );
