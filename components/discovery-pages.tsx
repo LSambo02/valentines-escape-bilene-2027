@@ -159,7 +159,16 @@ export function GuidePage({ structuredData }: { structuredData: Record<string, u
   const campaign: Campaign = "bilene_guide";
   useAttribution(path, campaign);
   const sections = [
-    { id: "getting-there", eyebrow: "Getting there", title: "From Maputo to Bilene", body: <><p>Bilene is reached from Maputo by travelling north on the EN1 and turning towards Praia do Bilene at Macia. The final stretch is paved. Driving time is commonly around three hours, but traffic, road conditions and stops can change that considerably.</p><p>If you are not driving yourself, agree the route, pickup point and return plan with a transport provider in advance. Night travel deserves extra care, particularly if you do not know the road.</p></> },
+    {
+      id: "getting-there",
+      eyebrow: "Getting there",
+      title: "Getting to Bilene from South Africa",
+      body: <>
+        <p>From Johannesburg, Pretoria or Mpumalanga, follow the N4 east to Komatipoort and cross at Lebombo / Ressano Garcia. From Durban, one option is to drive north to Kosi Bay / Ponta do Ouro and continue towards Maputo. After joining the EN1 north of Maputo, turn off at Macia for Praia do Bilene.</p>
+        <p>Use the <a className="text-link" href={bileneGuidePath("from-south-africa")}>South Africa to Bilene driving guide</a> for route maps from Johannesburg, Pretoria, Mbombela and Durban, plus border documents, tolls, fuel stops and daylight planning.</p>
+        <p><strong>Already in Maputo?</strong> Allow about three hours to Bilene via the EN1 and Macia, depending on traffic, road conditions and stops. The final stretch into town is paved. If you need a transfer, confirm the pickup point and return arrangements in advance.</p>
+      </>,
+    },
     { id: "understanding", eyebrow: "Understanding Bilene", title: "Lagoon calm, ocean energy", body: <><p>Praia do Bilene sits on the Uembje Lagoon, whose clear, lightly saline water and white sand make it the centre of most visits. Dunes and a sandbar separate much of the lagoon from the open Indian Ocean.</p><p>This geography creates different kinds of days: relaxed time beside the lagoon, boat journeys across it, or outings towards the mouth and ocean side. Access and conditions differ, so ask locally before setting out.</p></> },
     { id: "when-to-visit", eyebrow: "When to visit", title: "Choose the season for your pace", body: <><p>Bilene has warm summers and milder winters. The hotter, wetter period generally falls from roughly November to March; the cooler, drier months are usually more comfortable for travellers who prefer lower humidity.</p><p>Christmas, New Year, Easter and long weekends can be busier. Weather is variable in every season, so check a current forecast close to departure and enquire early for popular dates.</p></> },
     { id: "where-to-stay", eyebrow: "Where to stay", title: "Start with how you want to spend the day", body: <><p>Bilene has self-catering houses and apartments, guesthouses and lodges. The right choice depends on group size, privacy, kitchen needs, transport and whether you want to be close to the centre, the lagoon or a quieter setting.</p><p>Before confirming, check the exact location, room configuration, vehicle access, power and water arrangements, and what is actually included. Leolindo can help identify options according to your requirements; it does not operate a public property catalogue or guarantee availability.</p></> },

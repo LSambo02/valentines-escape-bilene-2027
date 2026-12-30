@@ -3,7 +3,7 @@ import { GuidePage } from "@/components/discovery-pages";
 import { SITE_URLS } from "@/lib/site-config";
 
 const title = "Bilene Travel Guide: Everything You Need to Know | Leolindo";
-const description = "Planning a trip to Bilene, Mozambique? Discover where to stay, things to do, when to visit and practical travel tips from people who know Bilene.";
+const description = "Planning Bilene from South Africa? Find driving routes, border advice, lagoon activities, places to stay and practical tips for Praia do Bilene.";
 
 export const metadata: Metadata = {
   title,

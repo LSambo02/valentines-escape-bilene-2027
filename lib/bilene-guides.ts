@@ -4,7 +4,7 @@ export const bileneGuides = {
   "from-south-africa": {
     label: "Driving and border crossings",
     title: "Driving to Bilene from South Africa",
-    description: "Plan your drive from Johannesburg, Pretoria or Durban with route maps, a border document checklist, tolls and daylight arrival advice.",
+    description: "Drive to Bilene from Johannesburg, Pretoria, Mbombela in Mpumalanga or Durban. Compare drive times, border documents, tolls and route maps.",
     image: { file: "leolindo-bilene-concierge-hero.webp", width: 1774, height: 887, alt: "A family arrives at a lakeside welcome at sunset" },
   },
   "things-to-do": {

@@ -11,6 +11,7 @@ const sources = {
   tolls: "https://tracn4.co.za/toll-plazas-toll-fees/",
   roadUpdates: "https://tracn4.co.za/",
   driving: "https://www.smbc.co.za/directions",
+  mbombelaEstimate: "https://www.rome2rio.com/s/Mbombela/San-Martinho-Beach-Club-Vila-Praia-Do-Bilene",
   kosi: "https://parquemaputo.gov.mz/en/explore/how-to-get-there/",
   safety: "https://www.gov.uk/foreign-travel-advice/mozambique/safety-and-security",
   fuel: "https://www.dmpr.gov.za/Branches/Petroleum-Resources/Fuel-Prices",
@@ -98,9 +99,11 @@ export const bileneGuideContent = {
         <tbody>
           <tr><th scope="row">Johannesburg</th><td>Join the N4 toward Mbombela and Komatipoort. Cross at Lebombo / Ressano Garcia, then take the EN4 toward Maputo and the EN1 north to Macia. <RoadMap origin="Johannesburg, South Africa" stops={gautengStops}>Johannesburg driving map</RoadMap></td><td>9–11 hours</td></tr>
           <tr><th scope="row">Pretoria</th><td>Take the N4 east from Tshwane. The remainder follows the same Lebombo, EN4 and Macia corridor. <RoadMap origin="Pretoria, South Africa" stops={gautengStops}>Pretoria driving map</RoadMap></td><td>9–11 hours</td></tr>
+          <tr><th scope="row">Mbombela (Nelspruit), Mpumalanga</th><td>Take the N4 east via Malalane to Komatipoort. Cross at Lebombo / Ressano Garcia, then follow the EN4 and EN1 to Macia. <RoadMap origin="Mbombela, Mpumalanga, South Africa" stops={gautengStops}>Mbombela driving map</RoadMap></td><td>6–8 hours</td></tr>
           <tr><th scope="row">Durban</th><td>Take the N2 north, then the R22 toward Manguzi and Kosi Bay. Cross at Kosi Bay / Ponta do Ouro, follow the main paved road via Catembe toward Maputo, then the EN1 to Macia. <RoadMap origin="Durban, South Africa" stops={durbanStops}>Durban driving map</RoadMap></td><td>10–12 hours</td></tr>
         </tbody>
       </table></div>
+      <p><strong>Starting in Mpumalanga:</strong> The Mbombela route is about 320 km to the Bilene waterfront. If you are already in Komatipoort, start your route there and top up before the border. Check the Lebombo queue and allow extra time on holiday weekends. <a href={sources.mbombelaEstimate}>Mbombela distance reference</a> · <RoadMap origin="Komatipoort, Mpumalanga, South Africa" stops={gautengStops}>Komatipoort driving map</RoadMap></p>
       <p>At <Place query="Macia, Gaza, Mozambique">Macia</Place>, take the signed turn to Praia do Bilene. The final paved leg into town is about 32 km. A regular car can reach town on the main roads. Check the last turn to your accommodation separately, especially for properties off the main road. <a href={sources.driving}>Bilene approach directions</a> · <a href={sources.kosi}>Kosi Bay approach details</a></p>
     </> },
     { id: "borders", title: "Lebombo, Kosi Bay or via Eswatini?", body: <>
