@@ -75,13 +75,13 @@ function whatsappLink(message: string, path: string, campaign: Campaign) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`${message}\n\n${source}`)}`;
 }
 
-function Header() {
+function Header({ guide = false }: { guide?: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
   return <header className="site-header">
     <a className="brand" href="/" aria-label="Leolindo Services — home"><img src="/assets/leolindo-logo-transparent.png" alt="Leolindo Production, Events and Services" /></a>
     <nav className={menuOpen ? "nav-links is-open" : "nav-links"} aria-label="Main navigation">
-      <a href="#services" onClick={() => setMenuOpen(false)}>Services</a>
-      <a href="#inspiration" onClick={() => setMenuOpen(false)}>Inspiration</a>
+      <a href={guide ? "#south-africa-guides" : "#services"} onClick={() => setMenuOpen(false)}>{guide ? "Trip guides" : "Services"}</a>
+      <a href={guide ? "#things-to-do" : "#inspiration"} onClick={() => setMenuOpen(false)}>{guide ? "Things to do" : "Inspiration"}</a>
       <a href="#faq" onClick={() => setMenuOpen(false)}>Questions</a>
       <a href="/" onClick={() => setMenuOpen(false)}>Leolindo</a>
       <div className="language-switch" aria-label="Language"><a className="is-active" hrefLang="en" aria-current="page">EN</a><a href="/pt" hrefLang="pt-MZ">PT</a></div>
@@ -148,6 +148,19 @@ export function SeasonalPage({ content }: { content: SeasonalContent }) {
     <section className="services section" id="services"><div className="section-heading"><div><p className="eyebrow">Your trip, your way</p><h2>One thoughtful plan.<br />No fixed package.</h2></div><p>Everything is shaped around your dates, preferences, group and budget, subject to local partner availability.</p></div><div className="story-list">{content.stories.map((story, index) => <article className="story" key={story.title}><div className="story-image"><img src={story.image} alt={story.alt} loading="lazy" /></div><div className="story-copy"><p className="eyebrow">{story.eyebrow}</p><h3>{story.title}</h3><p>{story.text}</p><ul>{story.bullets.map((bullet) => <li key={bullet}><Icon name="check" />{bullet}</li>)}</ul><a className="text-link" href="#enquiry">Tell us what you have in mind</a></div><span className="story-index">{String(index + 1).padStart(2, "0")}</span></article>)}</div></section>
     <section className="inspiration section" id="inspiration"><div className="section-heading"><div><p className="eyebrow">Ideas, not inclusions</p><h2>Possibilities to make<br />the time feel special.</h2></div><p>Choose what suits you. We will confirm what is available for your dates before anything is arranged.</p></div><div className="inspiration-grid">{content.possibilities.map((item) => <article key={item.label}><span>{item.label}</span><h3>{item.title}</h3><p>{item.text}</p><a href="#enquiry" className="text-link">Create my version</a></article>)}</div></section>
     <Faq items={content.faq} />
+    <nav className="section editorial-hub" aria-labelledby="seasonal-trip-guides">
+      <h2 id="seasonal-trip-guides">Plan the rest of your Bilene trip</h2>
+      <ul>
+        <li><a href="/bilene-travel-guide">Independent Bilene travel guide</a></li>
+        <li><a href={bileneGuidePath("from-south-africa")}>Driving routes and border advice from South Africa</a></li>
+        {content.campaign === "valentines_2027" ? (
+          <li><a href={bileneGuidePath("three-day-itinerary")}>A three-day Bilene itinerary for couples</a></li>
+        ) : (
+          <li><a href={bileneGuidePath("trip-budget")}>Example Bilene budgets for families and groups</a></li>
+        )}
+        <li><a href={bileneGuidePath("things-to-do")}>Things to do beyond your accommodation</a></li>
+      </ul>
+    </nav>
     <Enquiry path={content.path} campaign={content.campaign} transition={content.enquiryTransition} />
     <Footer path={content.path} campaign={content.campaign} />
     <a className="mobile-whatsapp" href={whatsappLink(initialMessage, content.path, content.campaign)} onClick={() => emitEvent("whatsapp_click", content.path, content.campaign, "whatsapp")} target="_blank" rel="noreferrer"><Icon name="message" /> Plan on WhatsApp</a>
@@ -170,7 +183,19 @@ export function GuidePage({ structuredData }: { structuredData: Record<string, u
       </>,
     },
     { id: "understanding", eyebrow: "Understanding Bilene", title: "Lagoon calm, ocean energy", body: <><p>Praia do Bilene sits on the Uembje Lagoon, whose clear, lightly saline water and white sand make it the centre of most visits. Dunes and a sandbar separate much of the lagoon from the open Indian Ocean.</p><p>This geography creates different kinds of days: relaxed time beside the lagoon, boat journeys across it, or outings towards the mouth and ocean side. Access and conditions differ, so ask locally before setting out.</p></> },
-    { id: "when-to-visit", eyebrow: "When to visit", title: "Choose the season for your pace", body: <><p>Bilene has warm summers and milder winters. The hotter, wetter period generally falls from roughly November to March; the cooler, drier months are usually more comfortable for travellers who prefer lower humidity.</p><p>Christmas, New Year, Easter and long weekends can be busier. Weather is variable in every season, so check a current forecast close to departure and enquire early for popular dates.</p></> },
+    {
+      id: "when-to-visit",
+      eyebrow: "When to visit",
+      title: "Choose the season for your pace",
+      body: <>
+        <p>Bilene has warm summers and milder winters. The hotter, wetter period generally falls from roughly November to March; the cooler, drier months are usually more comfortable for travellers who prefer lower humidity.</p>
+        <p>Christmas, New Year, Easter and long weekends can be busier. Weather is variable in every season, so check a current forecast close to departure and enquire early for popular dates.</p>
+        <ul>
+          <li><a className="text-link" href="/valentines-in-bilene">Plan Valentine’s Day in Bilene</a></li>
+          <li><a className="text-link" href="/easter-in-bilene">Plan an Easter break in Bilene</a></li>
+        </ul>
+      </>,
+    },
     { id: "where-to-stay", eyebrow: "Where to stay", title: "Start with how you want to spend the day", body: <><p>Bilene has self-catering houses and apartments, guesthouses and lodges. The right choice depends on group size, privacy, kitchen needs, transport and whether you want to be close to the centre, the lagoon or a quieter setting.</p><p>Before confirming, check the exact location, room configuration, vehicle access, power and water arrangements, and what is actually included. Leolindo can help identify options according to your requirements; it does not operate a public property catalogue or guarantee availability.</p></> },
     { id: "things-to-do", eyebrow: "What to do", title: "Let the lagoon set the rhythm", body: <><p>Boat trips are one of Bilene&apos;s defining experiences. Depending on conditions and local operators, visitors may also find canoeing, kayaking, fishing, jet skiing, quad biking, 4×4 outings and other water or dune-based activities.</p><p>Some experiences need advance arrangements, equipment or suitable weather. Confirm the operator, meeting point, duration, safety requirements and final price before committing.</p></> },
     { id: "food", eyebrow: "Food and dining", title: "Plan for both easy meals and special ones", body: <><p>You can combine local restaurants with self-catering, especially for longer stays or larger groups. Opening times and service levels can change during busy periods, so it helps to confirm ahead rather than relying on a last-minute plan.</p><p>For a celebration or private dining idea, describe the atmosphere, dietary needs and budget you have in mind. Leolindo can explore suitable local arrangements where available.</p></> },
@@ -187,7 +212,7 @@ export function GuidePage({ structuredData }: { structuredData: Record<string, u
     ["Does Leolindo sell holiday packages?", "No. Leolindo provides personalised coordination. Accommodation and experiences are explored for each request and remain subject to current partner availability."],
   ];
   const message = "Hello, Leolindo! I read your Bilene travel guide and would like help planning my trip.";
-  return <main lang="en" className="discovery-page guide-page"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} /><Header />
+  return <main lang="en" className="discovery-page guide-page"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} /><Header guide />
     <section className="hero guide-hero" id="home"><div className="hero-media"><img src="/assets/leolindo-bilene-concierge-hero.webp" alt="Visitors enjoying a welcoming setting beside the Bilene lagoon" fetchPriority="high" /></div><div className="hero-shade" /><div className="hero-content"><p className="eyebrow eyebrow-light"><Icon name="pin" /> Local guide · Bilene, Mozambique</p><h1>Everything you need to know before travelling to Bilene</h1><p className="hero-lead">A practical, honest introduction to getting there, choosing where to stay and making the most of the lagoon.</p><div className="hero-actions"><a className="button button-gold" href="#guide">Read the guide</a><a className="text-link light" href="#enquiry" onClick={() => emitEvent("enquiry_cta_click", path, campaign, "website")}>Ask a local team</a></div></div></section>
     <section className="guide-intro section" id="guide"><div><p className="eyebrow">Why Bilene</p><h2>A beach escape shaped by the lagoon.</h2></div><div><p>Bilene is close enough to Maputo for a long weekend and varied enough for a slower stay. People come for the water, relaxed days and the freedom to choose between doing very little and filling the day with local experiences.</p><p>This guide focuses on what is useful before you go. Conditions, opening hours, prices and activity availability change, so verify the details for your own dates.</p></div></section>
     <section className="section editorial-hub" aria-labelledby="south-africa-guides">
